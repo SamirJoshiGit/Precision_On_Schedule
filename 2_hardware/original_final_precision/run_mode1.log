@@ -1,0 +1,17 @@
+Found Platform
+Platform Name: Xilinx
+INFO: Reading ./build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul_app.xclbin
+Loading: './build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul_app.xclbin'
+Trying to program device[0]: xilinx_aws-vu47p-f2_xdma-shell-v03072517_202420_1
+INFO: [HW-EMU 05] Path of the simulation directory : /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/.run/15172/hw_emu/device0/binary_0/behav_waveform/xsim
+
+ server socket name is	/tmp/ubuntu/device0_0_15172
+INFO: [HW-EMU 01] Hardware emulation runs simulation underneath. Using a large data set will result in long simulation times. It is recommended that a small dataset is used for faster execution. The flow uses approximate models for Global memories and interconnect and hence the performance data generated is approximate.
+configuring dataflow mode with ert polling
+scheduler config ert(1), dataflow(1), slots(16), cudma(0), cuisr(0), cdma(0), cus(1)
+Device[0]: program successful!
+Mode: 8x4
+TEST PASSED
+INFO: [HW-EMU 06-0] Waiting for the simulator process to exit
+INFO: [HW-EMU 06-1] All the simulator processes exited successfully
+INFO: [HW-EMU 07-0] Please refer the path "/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/.run/15172/hw_emu/device0/binary_0/behav_waveform/xsim/simulate.log" for more detailed simulation infos, errors and warnings.

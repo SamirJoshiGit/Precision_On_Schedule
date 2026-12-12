@@ -1,0 +1,271 @@
+
+
+================================================================
+== Vitis HLS Report for 'matmul_block'
+================================================================
+* Date:           Mon Dec  7 01:19:57 2026
+
+* Version:        2025.2 (Build 6295257 on Nov 14 2025)
+* Project:        matmul
+* Solution:       solution (Vitis Kernel Flow Target)
+* Product family: virtexuplusHBM
+* Target device:  xcvu47p-fsvh2892-2LV-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  13.32 ns|  2.546 ns|     3.60 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        8|       10|  0.107 us|  0.133 us|    8|   10|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +------------------------------------------------+-------------------------------------+---------+---------+-----------+-----------+-----+-----+-------------------+
+        |                                                |                                     |  Latency (cycles) |   Latency (absolute)  |  Interval |      Pipeline     |
+        |                    Instance                    |                Module               |   min   |   max   |    min    |    max    | min | max |        Type       |
+        +------------------------------------------------+-------------------------------------+---------+---------+-----------+-----------+-----+-----+-------------------+
+        |grp_matmul_block_Pipeline_compute_k_8x4_fu_678  |matmul_block_Pipeline_compute_k_8x4  |        6|        6|  79.944 ns|  79.944 ns|    0|    0|  loop pipeline stp|
+        |grp_matmul_block_Pipeline_compute_k_8x8_fu_778  |matmul_block_Pipeline_compute_k_8x8  |        8|        8|   0.107 us|   0.107 us|    0|    0|  loop pipeline stp|
+        +------------------------------------------------+-------------------------------------+---------+---------+-----------+-----------+-----+-----+-------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++---------------------+---------+------+---------+---------+-----+
+|         Name        | BRAM_18K|  DSP |    FF   |   LUT   | URAM|
++---------------------+---------+------+---------+---------+-----+
+|DSP                  |        -|     -|        -|        -|    -|
+|Expression           |        -|     -|        0|       39|    -|
+|FIFO                 |        -|     -|        -|        -|    -|
+|Instance             |        -|    32|     1050|     2070|    -|
+|Memory               |        -|     -|        -|        -|    -|
+|Multiplexer          |        -|     -|        0|      394|    -|
+|Register             |        -|     -|      583|        -|    -|
++---------------------+---------+------+---------+---------+-----+
+|Total                |        0|    32|     1633|     2503|    0|
++---------------------+---------+------+---------+---------+-----+
+|Available SLR        |     1344|  3008|   869120|   434560|  320|
++---------------------+---------+------+---------+---------+-----+
+|Utilization SLR (%)  |        0|     1|       ~0|       ~0|    0|
++---------------------+---------+------+---------+---------+-----+
+|Available            |     4032|  9024|  2607360|  1303680|  960|
++---------------------+---------+------+---------+---------+-----+
+|Utilization (%)      |        0|    ~0|       ~0|       ~0|    0|
++---------------------+---------+------+---------+---------+-----+
+
++ Detail: 
+    * Instance: 
+    +------------------------------------------------+-------------------------------------+---------+----+-----+------+-----+
+    |                    Instance                    |                Module               | BRAM_18K| DSP|  FF |  LUT | URAM|
+    +------------------------------------------------+-------------------------------------+---------+----+-----+------+-----+
+    |grp_matmul_block_Pipeline_compute_k_8x4_fu_678  |matmul_block_Pipeline_compute_k_8x4  |        0|  16|  526|  1562|    0|
+    |grp_matmul_block_Pipeline_compute_k_8x8_fu_778  |matmul_block_Pipeline_compute_k_8x8  |        0|  16|  524|   508|    0|
+    +------------------------------------------------+-------------------------------------+---------+----+-----+------+-----+
+    |Total                                           |                                     |        0|  32| 1050|  2070|    0|
+    +------------------------------------------------+-------------------------------------+---------+----+-----+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +---------------------+----------+----+---+----+------------+------------+
+    |    Variable Name    | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +---------------------+----------+----+---+----+------------+------------+
+    |icmp_ln23_fu_974_p2  |      icmp|   0|  0|  39|          32|           1|
+    +---------------------+----------+----+---+----+------------+------------+
+    |Total                |          |   0|  0|  39|          32|           1|
+    +---------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------------------------------+----+-----------+-----+-----------+
+    |                       Name                      | LUT| Input Size| Bits| Total Bits|
+    +-------------------------------------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm                                        |  26|          5|    1|          5|
+    |ap_phi_mux_C_tile_write_assign_10_phi_fu_627_p4  |  14|          3|   32|         96|
+    |ap_phi_mux_C_tile_write_assign_11_phi_fu_636_p4  |  14|          3|   32|         96|
+    |ap_phi_mux_C_tile_write_assign_12_phi_fu_645_p4  |  14|          3|   32|         96|
+    |ap_phi_mux_C_tile_write_assign_13_phi_fu_654_p4  |  14|          3|   32|         96|
+    |ap_phi_mux_C_tile_write_assign_14_phi_fu_663_p4  |  14|          3|   32|         96|
+    |ap_phi_mux_C_tile_write_assign_15_phi_fu_672_p4  |  14|          3|   32|         96|
+    |ap_phi_mux_C_tile_write_assign_1_phi_fu_546_p4   |  14|          3|   32|         96|
+    |ap_phi_mux_C_tile_write_assign_2_phi_fu_555_p4   |  14|          3|   32|         96|
+    |ap_phi_mux_C_tile_write_assign_3_phi_fu_564_p4   |  14|          3|   32|         96|
+    |ap_phi_mux_C_tile_write_assign_4_phi_fu_573_p4   |  14|          3|   32|         96|
+    |ap_phi_mux_C_tile_write_assign_5_phi_fu_582_p4   |  14|          3|   32|         96|
+    |ap_phi_mux_C_tile_write_assign_6_phi_fu_591_p4   |  14|          3|   32|         96|
+    |ap_phi_mux_C_tile_write_assign_7_phi_fu_600_p4   |  14|          3|   32|         96|
+    |ap_phi_mux_C_tile_write_assign_8_phi_fu_609_p4   |  14|          3|   32|         96|
+    |ap_phi_mux_C_tile_write_assign_9_phi_fu_618_p4   |  14|          3|   32|         96|
+    |ap_phi_mux_C_tile_write_assign_phi_fu_537_p4     |  14|          3|   32|         96|
+    |ap_return_0                                      |   9|          2|   32|         64|
+    |ap_return_1                                      |   9|          2|   32|         64|
+    |ap_return_10                                     |   9|          2|   32|         64|
+    |ap_return_11                                     |   9|          2|   32|         64|
+    |ap_return_12                                     |   9|          2|   32|         64|
+    |ap_return_13                                     |   9|          2|   32|         64|
+    |ap_return_14                                     |   9|          2|   32|         64|
+    |ap_return_15                                     |   9|          2|   32|         64|
+    |ap_return_2                                      |   9|          2|   32|         64|
+    |ap_return_3                                      |   9|          2|   32|         64|
+    |ap_return_4                                      |   9|          2|   32|         64|
+    |ap_return_5                                      |   9|          2|   32|         64|
+    |ap_return_6                                      |   9|          2|   32|         64|
+    |ap_return_7                                      |   9|          2|   32|         64|
+    |ap_return_8                                      |   9|          2|   32|         64|
+    |ap_return_9                                      |   9|          2|   32|         64|
+    +-------------------------------------------------+----+-----------+-----+-----------+
+    |Total                                            | 394|         85| 1025|       2565|
+    +-------------------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------------------------------------------+----+----+-----+-----------+
+    |                             Name                            | FF | LUT| Bits| Const Bits|
+    +-------------------------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                                    |   4|   0|    4|          0|
+    |ap_return_0_preg                                             |  32|   0|   32|          0|
+    |ap_return_10_preg                                            |  32|   0|   32|          0|
+    |ap_return_11_preg                                            |  32|   0|   32|          0|
+    |ap_return_12_preg                                            |  32|   0|   32|          0|
+    |ap_return_13_preg                                            |  32|   0|   32|          0|
+    |ap_return_14_preg                                            |  32|   0|   32|          0|
+    |ap_return_15_preg                                            |  32|   0|   32|          0|
+    |ap_return_1_preg                                             |  32|   0|   32|          0|
+    |ap_return_2_preg                                             |  32|   0|   32|          0|
+    |ap_return_3_preg                                             |  32|   0|   32|          0|
+    |ap_return_4_preg                                             |  32|   0|   32|          0|
+    |ap_return_5_preg                                             |  32|   0|   32|          0|
+    |ap_return_6_preg                                             |  32|   0|   32|          0|
+    |ap_return_7_preg                                             |  32|   0|   32|          0|
+    |ap_return_8_preg                                             |  32|   0|   32|          0|
+    |ap_return_9_preg                                             |  32|   0|   32|          0|
+    |empty_32_reg_1481                                            |   4|   0|    4|          0|
+    |empty_33_reg_1486                                            |   4|   0|    4|          0|
+    |empty_34_reg_1491                                            |   4|   0|    4|          0|
+    |empty_35_reg_1496                                            |   4|   0|    4|          0|
+    |empty_36_reg_1501                                            |   4|   0|    4|          0|
+    |empty_37_reg_1506                                            |   4|   0|    4|          0|
+    |empty_38_reg_1511                                            |   4|   0|    4|          0|
+    |empty_39_reg_1516                                            |   4|   0|    4|          0|
+    |empty_40_reg_1521                                            |   4|   0|    4|          0|
+    |empty_41_reg_1526                                            |   4|   0|    4|          0|
+    |empty_42_reg_1531                                            |   4|   0|    4|          0|
+    |empty_43_reg_1536                                            |   4|   0|    4|          0|
+    |empty_44_reg_1541                                            |   4|   0|    4|          0|
+    |empty_45_reg_1546                                            |   4|   0|    4|          0|
+    |empty_46_reg_1551                                            |   4|   0|    4|          0|
+    |empty_reg_1476                                               |   4|   0|    4|          0|
+    |grp_matmul_block_Pipeline_compute_k_8x4_fu_678_ap_start_reg  |   1|   0|    1|          0|
+    |grp_matmul_block_Pipeline_compute_k_8x8_fu_778_ap_start_reg  |   1|   0|    1|          0|
+    |icmp_ln23_reg_1748                                           |   1|   0|    1|          0|
+    +-------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                        | 583|   0|  583|          0|
+    +-------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++----------------+-----+-----+------------+----------------+--------------+
+|    RTL Ports   | Dir | Bits|  Protocol  |  Source Object |    C Type    |
++----------------+-----+-----+------------+----------------+--------------+
+|ap_clk          |   in|    1|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_rst          |   in|    1|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_start        |   in|    1|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_done         |  out|    1|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_idle         |  out|    1|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_ready        |  out|    1|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_return_0     |  out|   32|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_return_1     |  out|   32|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_return_2     |  out|   32|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_return_3     |  out|   32|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_return_4     |  out|   32|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_return_5     |  out|   32|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_return_6     |  out|   32|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_return_7     |  out|   32|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_return_8     |  out|   32|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_return_9     |  out|   32|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_return_10    |  out|   32|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_return_11    |  out|   32|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_return_12    |  out|   32|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_return_13    |  out|   32|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_return_14    |  out|   32|  ap_ctrl_hs|    matmul_block|  return value|
+|ap_return_15    |  out|   32|  ap_ctrl_hs|    matmul_block|  return value|
+|A_tile_0_0_val  |   in|    8|     ap_none|  A_tile_0_0_val|        scalar|
+|A_tile_0_1_val  |   in|    8|     ap_none|  A_tile_0_1_val|        scalar|
+|A_tile_0_2_val  |   in|    8|     ap_none|  A_tile_0_2_val|        scalar|
+|A_tile_0_3_val  |   in|    8|     ap_none|  A_tile_0_3_val|        scalar|
+|A_tile_1_0_val  |   in|    8|     ap_none|  A_tile_1_0_val|        scalar|
+|A_tile_1_1_val  |   in|    8|     ap_none|  A_tile_1_1_val|        scalar|
+|A_tile_1_2_val  |   in|    8|     ap_none|  A_tile_1_2_val|        scalar|
+|A_tile_1_3_val  |   in|    8|     ap_none|  A_tile_1_3_val|        scalar|
+|A_tile_2_0_val  |   in|    8|     ap_none|  A_tile_2_0_val|        scalar|
+|A_tile_2_1_val  |   in|    8|     ap_none|  A_tile_2_1_val|        scalar|
+|A_tile_2_2_val  |   in|    8|     ap_none|  A_tile_2_2_val|        scalar|
+|A_tile_2_3_val  |   in|    8|     ap_none|  A_tile_2_3_val|        scalar|
+|A_tile_3_0_val  |   in|    8|     ap_none|  A_tile_3_0_val|        scalar|
+|A_tile_3_1_val  |   in|    8|     ap_none|  A_tile_3_1_val|        scalar|
+|A_tile_3_2_val  |   in|    8|     ap_none|  A_tile_3_2_val|        scalar|
+|A_tile_3_3_val  |   in|    8|     ap_none|  A_tile_3_3_val|        scalar|
+|B_tile_0_0_val  |   in|    8|     ap_none|  B_tile_0_0_val|        scalar|
+|B_tile_0_1_val  |   in|    8|     ap_none|  B_tile_0_1_val|        scalar|
+|B_tile_0_2_val  |   in|    8|     ap_none|  B_tile_0_2_val|        scalar|
+|B_tile_0_3_val  |   in|    8|     ap_none|  B_tile_0_3_val|        scalar|
+|B_tile_1_0_val  |   in|    8|     ap_none|  B_tile_1_0_val|        scalar|
+|B_tile_1_1_val  |   in|    8|     ap_none|  B_tile_1_1_val|        scalar|
+|B_tile_1_2_val  |   in|    8|     ap_none|  B_tile_1_2_val|        scalar|
+|B_tile_1_3_val  |   in|    8|     ap_none|  B_tile_1_3_val|        scalar|
+|B_tile_2_0_val  |   in|    8|     ap_none|  B_tile_2_0_val|        scalar|
+|B_tile_2_1_val  |   in|    8|     ap_none|  B_tile_2_1_val|        scalar|
+|B_tile_2_2_val  |   in|    8|     ap_none|  B_tile_2_2_val|        scalar|
+|B_tile_2_3_val  |   in|    8|     ap_none|  B_tile_2_3_val|        scalar|
+|B_tile_3_0_val  |   in|    8|     ap_none|  B_tile_3_0_val|        scalar|
+|B_tile_3_1_val  |   in|    8|     ap_none|  B_tile_3_1_val|        scalar|
+|B_tile_3_2_val  |   in|    8|     ap_none|  B_tile_3_2_val|        scalar|
+|B_tile_3_3_val  |   in|    8|     ap_none|  B_tile_3_3_val|        scalar|
+|C_tile_read     |   in|   32|     ap_none|     C_tile_read|        scalar|
+|C_tile_read_77  |   in|   32|     ap_none|  C_tile_read_77|        scalar|
+|C_tile_read_78  |   in|   32|     ap_none|  C_tile_read_78|        scalar|
+|C_tile_read_79  |   in|   32|     ap_none|  C_tile_read_79|        scalar|
+|C_tile_read_80  |   in|   32|     ap_none|  C_tile_read_80|        scalar|
+|C_tile_read_81  |   in|   32|     ap_none|  C_tile_read_81|        scalar|
+|C_tile_read_82  |   in|   32|     ap_none|  C_tile_read_82|        scalar|
+|C_tile_read_83  |   in|   32|     ap_none|  C_tile_read_83|        scalar|
+|C_tile_read_84  |   in|   32|     ap_none|  C_tile_read_84|        scalar|
+|C_tile_read_85  |   in|   32|     ap_none|  C_tile_read_85|        scalar|
+|C_tile_read_86  |   in|   32|     ap_none|  C_tile_read_86|        scalar|
+|C_tile_read_87  |   in|   32|     ap_none|  C_tile_read_87|        scalar|
+|C_tile_read_88  |   in|   32|     ap_none|  C_tile_read_88|        scalar|
+|C_tile_read_89  |   in|   32|     ap_none|  C_tile_read_89|        scalar|
+|C_tile_read_90  |   in|   32|     ap_none|  C_tile_read_90|        scalar|
+|C_tile_read_91  |   in|   32|     ap_none|  C_tile_read_91|        scalar|
+|mode            |   in|   32|     ap_none|            mode|        scalar|
++----------------+-----+-----+------------+----------------+--------------+
+

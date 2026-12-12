@@ -159,6 +159,7 @@ estimate (estimated clock 9.73 ns).
     scripts/                                    env.sh, synth_all.sh (HLS for all designs), time_emu.sh (emulation timing)
     reports/                                    HLS synthesis reports for all seven builds
     timing/emu_timing.csv                       emulation timings
+  original_final_precision/                     the project before the 32-bit output and packing changes, with its reports and logs
 3_cycle_model/
   fit_emu_timing.py                             fits cycle costs from the emulation timings -> emu_timing_fit.json
   cycle_model.py                                full-model cycles per schedule -> cycle_model_results.csv/.json, speedup_vs_fid.png

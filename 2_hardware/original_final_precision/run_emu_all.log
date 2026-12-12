@@ -1,0 +1,15 @@
+nohup: ignoring input
+xclbin: ./build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul_app.xclbin
+=== mode 1: Mon Dec  7 04:31:28 UTC 2026
+Mode: 8x4
+TEST PASSED
+INFO: [HW-EMU 06-0] Waiting for the simulator process to exit
+INFO: [HW-EMU 06-1] All the simulator processes exited successfully
+INFO: [HW-EMU 07-0] Please refer the path "/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/.run/15172/hw_emu/device0/binary_0/behav_waveform/xsim/simulate.log" for more detailed simulation infos, errors and warnings.
+=== mode 0: Mon Dec  7 04:32:10 UTC 2026
+Mode: 8x8
+TEST PASSED
+INFO: [HW-EMU 06-0] Waiting for the simulator process to exit
+INFO: [HW-EMU 06-1] All the simulator processes exited successfully
+INFO: [HW-EMU 07-0] Please refer the path "/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/.run/15490/hw_emu/device0/binary_0/behav_waveform/xsim/simulate.log" for more detailed simulation infos, errors and warnings.
+done: Mon Dec  7 04:32:51 UTC 2026

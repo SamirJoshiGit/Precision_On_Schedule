@@ -1,0 +1,397 @@
+nohup: ignoring input
+make: Circular host <- host dependency dropped.
+g++ -o host /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/common/includes/xcl2/xcl2.cpp src/host.cpp -I/opt/xilinx/xrt/include -I/opt/Xilinx/2025.2/Vivado/include -Wall -O0 -g -std=c++17 -I/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/common/includes/xcl2 -fmessage-length=0 -L/opt/xilinx/xrt/lib -pthread -lOpenCL -lrt -lstdc++
+In file included from /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/common/includes/xcl2/xcl2.hpp:33,
+                 from /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/common/includes/xcl2/xcl2.cpp:17:
+/usr/include/CL/cl2.hpp:18:151: note: ‘#pragma message: cl2.hpp has been renamed to opencl.hpp to make it clear that it supports all versions of OpenCL. Please include opencl.hpp directly.’
+   18 | #pragma message("cl2.hpp has been renamed to opencl.hpp to make it clear that it supports all versions of OpenCL. Please include opencl.hpp directly.")
+      |                                                                                                                                                       ^
+In file included from /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/common/includes/xcl2/xcl2.hpp:33,
+                 from src/host.cpp:1:
+/usr/include/CL/cl2.hpp:18:151: note: ‘#pragma message: cl2.hpp has been renamed to opencl.hpp to make it clear that it supports all versions of OpenCL. Please include opencl.hpp directly.’
+   18 | #pragma message("cl2.hpp has been renamed to opencl.hpp to make it clear that it supports all versions of OpenCL. Please include opencl.hpp directly.")
+      |                                                                                                                                                       ^
+mkdir -p ./_x.hw_emu.xilinx_aws-vu47p-f2_202420_2
+v++ -t hw_emu --platform /opt/Xilinx/2025.2/Vitis/platforms/xilinx_aws-vu47p-f2_202420_2.xpfm --save-temps -g --temp_dir ./_x.hw_emu.xilinx_aws-vu47p-f2_202420_2 -c -k matmul -I'src' -o'_x.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul.xo' 'src/matmul.cpp'
+Option Map File Used: '/opt/Xilinx/2025.2/data/vitis/vpp/optMap.xml'
+
+****** v++ v2025.2 (64-bit)
+  **** SW Build 6295257 on 2025-11-13-01:29:13
+  **** Start of session at: Mon Dec  7 04:18:58 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: [v++ 60-1306] Additional information associated with this v++ compile can be found at:
+	Reports: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/_x.hw_emu.xilinx_aws-vu47p-f2_202420_2/reports/matmul
+	Log files: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/_x.hw_emu.xilinx_aws-vu47p-f2_202420_2/logs/matmul
+INFO: [v++ 60-1548] Creating build summary session with primary output /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/_x.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul.xo.compile_summary, at Mon Dec  7 04:19:01 2026
+INFO: [v++ 60-1315] Creating rulecheck session with output '/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/_x.hw_emu.xilinx_aws-vu47p-f2_202420_2/reports/matmul/v++_compile_matmul_guidance.html', at Mon Dec  7 04:19:01 2026
+INFO: [v++ 60-895]   Target platform: /opt/Xilinx/2025.2/Vitis/platforms/xilinx_aws-vu47p-f2_202420_2.xpfm
+INFO: [v++ 60-1578]   This platform contains Xilinx Shell Archive '/opt/Xilinx/2025.2/Vitis/platforms/hw/hw.xsa'
+INFO: [v++ 74-78] Compiler Version string: 2025.2
+INFO: [v++ 60-585] Compiling for hardware emulation target
+INFO: [v++ 60-423]   Target device: xilinx_aws-vu47p-f2_202420_2
+INFO: [v++ 60-242] Creating kernel: 'matmul'
+
+===>The following messages were generated while  performing high-level synthesis for kernel: matmul Log file: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/_x.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul/matmul/vitis_hls.log :
+INFO: [v++ 204-61] Pipelining loop 'load_i_load_j'.
+INFO: [v++ 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 74, loop 'load_i_load_j'
+INFO: [v++ 204-61] Pipelining loop 'compute_k'.
+INFO: [v++ 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 5, loop 'compute_k'
+INFO: [v++ 204-61] Pipelining loop 'store_i_store_j'.
+INFO: [v++ 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 71, loop 'store_i_store_j'
+INFO: [v++ 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [v++ 200-789] **** Estimated Fmax: 102.81 MHz
+INFO: [v++ 60-594] Finished kernel compilation
+INFO: [v++ 60-244] Generating system estimate report...
+INFO: [v++ 60-1092] Generated system estimate report: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/_x.hw_emu.xilinx_aws-vu47p-f2_202420_2/reports/matmul/system_estimate_matmul.xtxt
+INFO: [v++ 60-586] Created _x.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul.xo
+INFO: [v++ 60-2343] Use the Vitis Unified IDE to visualize and navigate the reports. Run the following command. 
+    vitis -a/ --analyze /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/_x.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul.xo.compile_summary 
+INFO: [v++ 60-791] Total elapsed time: 0h 0m 22s
+INFO: [v++ 60-1653] Closing dispatch client.
+mkdir -p ./build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2
+v++ -t hw_emu --platform /opt/Xilinx/2025.2/Vitis/platforms/xilinx_aws-vu47p-f2_202420_2.xpfm --save-temps -g --temp_dir ./build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2 -l  -o'./build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul.link.xclbin' _x.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul.xo
+Option Map File Used: '/opt/Xilinx/2025.2/data/vitis/vpp/optMap.xml'
+
+****** v++ v2025.2 (64-bit)
+  **** SW Build 6295257 on 2025-11-13-01:29:13
+  **** Start of session at: Mon Dec  7 04:19:21 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: [v++ 60-1306] Additional information associated with this v++ link can be found at:
+	Reports: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/reports/link
+	Log files: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/logs/link
+INFO: [v++ 60-1548] Creating build summary session with primary output /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul.link.xclbin.link_summary, at Mon Dec  7 04:19:24 2026
+INFO: [v++ 60-1315] Creating rulecheck session with output '/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/reports/link/v++_link_matmul.link_guidance.html', at Mon Dec  7 04:19:24 2026
+INFO: [v++ 60-895]   Target platform: /opt/Xilinx/2025.2/Vitis/platforms/xilinx_aws-vu47p-f2_202420_2.xpfm
+INFO: [v++ 60-1578]   This platform contains Xilinx Shell Archive '/opt/Xilinx/2025.2/Vitis/platforms/hw_emu/hw_emu.xsa'
+INFO: [v++ 74-78] Compiler Version string: 2025.2
+INFO: [v++ 60-629] Linking for hardware emulation target
+INFO: [v++ 60-423]   Target device: xilinx_aws-vu47p-f2_202420_2
+INFO: [v++ 82-31] Launching aie baremetal script for: link
+WARNING: [v++ 82-11894] The baremetal_metadata.cpp file was not created successfully.
+INFO: [v++ 60-1332] Run 'run_link' status: Not started
+INFO: [v++ 60-1443] [04:19:26] Run run_link: Step system_link: Started
+INFO: [v++ 60-1453] Command Line: system_link --xo /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/_x.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul.xo -keep --xpfm /opt/Xilinx/2025.2/Vitis/platforms/xilinx_aws-vu47p-f2_202420_2.xpfm --target emu --output_dir /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int --temp_dir /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/sys_link
+INFO: [v++ 60-1454] Run Directory: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/run_link
+INFO: [SYSTEM_LINK 82-70] Extracting xo v3 file /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/_x.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul.xo
+INFO: [SYSTEM_LINK 82-53] Creating IP database /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/sys_link/_sysl/.cdb/xd_ip_db.xml
+INFO: [SYSTEM_LINK 82-38] [04:19:27] build_xd_ip_db started: /opt/Xilinx/2025.2/Vitis/bin/build_xd_ip_db -ip_search 0  -sds-pf /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/sys_link/hw_emu.hpfm -clkid 0 -ip /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/sys_link/iprepo/xilinx_com_hls_matmul_1_0,matmul -o /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/sys_link/_sysl/.cdb/xd_ip_db.xml
+INFO: [SYSTEM_LINK 82-37] [04:19:27] build_xd_ip_db finished successfully
+Time (s): cpu = 00:00:00.12 ; elapsed = 00:00:00.19 . Memory (MB): peak = 521.520 ; gain = 0.000 ; free physical = 27534 ; free virtual = 40597
+INFO: [SYSTEM_LINK 82-51] Create system connectivity graph
+INFO: [SYSTEM_LINK 82-102] Applying explicit connections to the system connectivity graph: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/sys_link/cfgraph/cfgen_cfgraph.xml
+INFO: [SYSTEM_LINK 82-38] [04:19:27] cfgen started: /opt/Xilinx/2025.2/Vitis/bin/cfgen  -dpa_mem_offload false -dpa_aie_mem_offload false -dmclkid 0 -r /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/sys_link/_sysl/.cdb/xd_ip_db.xml -o /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/sys_link/cfgraph/cfgen_cfgraph.xml
+INFO: [CFGEN 83-0] Kernel Specs: 
+INFO: [CFGEN 83-0]   kernel: matmul, num: 1  {matmul_1}
+INFO: [CFGEN 83-2226] Inferring mapping for argument matmul_1.matrix_a to HBM[0]
+INFO: [CFGEN 83-2226] Inferring mapping for argument matmul_1.matrix_b to HBM[0]
+INFO: [CFGEN 83-2226] Inferring mapping for argument matmul_1.results to HBM[0]
+INFO: [SYSTEM_LINK 82-37] [04:19:30] cfgen finished successfully
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 521.520 ; gain = 0.000 ; free physical = 27549 ; free virtual = 40613
+INFO: [SYSTEM_LINK 82-52] Create top-level block diagram
+INFO: [SYSTEM_LINK 82-38] [04:19:30] cf2bd started: /opt/Xilinx/2025.2/Vitis/bin/cf2bd  --linux --trace_buffer 1024 --input_file /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/sys_link/cfgraph/cfgen_cfgraph.xml --ip_db /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/sys_link/_sysl/.cdb/xd_ip_db.xml --cf_name dr --working_dir /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/sys_link/_sysl/.xsd --temp_dir /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/sys_link --output_dir /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int
+INFO: [CF2BD 82-31] Launching cf2xd: cf2xd -linux -trace-buffer 1024 -i /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/sys_link/cfgraph/cfgen_cfgraph.xml -r /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/sys_link/_sysl/.cdb/xd_ip_db.xml -o dr.xml
+INFO: [CF2BD 82-28] cf2xd finished successfully
+INFO: [CF2BD 82-31] Launching cf_xsd: cf_xsd -disable-address-gen -dn dr -dp /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/sys_link/_sysl/.xsd
+INFO: [CF2BD 82-28] cf_xsd finished successfully
+INFO: [SYSTEM_LINK 82-37] [04:19:32] cf2bd finished successfully
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 521.520 ; gain = 0.000 ; free physical = 27547 ; free virtual = 40613
+INFO: [v++ 60-1441] [04:19:32] Run run_link: Step system_link: Completed
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 528.965 ; gain = 0.000 ; free physical = 27602 ; free virtual = 40668
+INFO: [v++ 60-1443] [04:19:32] Run run_link: Step cf2sw: Started
+INFO: [v++ 60-1453] Command Line: cf2sw -sdsl /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/sdsl.dat -rtd /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/cf2sw.rtd -nofilter /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/cf2sw_full.rtd -xclbin /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/xclbin_orig.xml -o /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/xclbin_orig.1.xml
+INFO: [v++ 60-1454] Run Directory: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/run_link
+INFO: [v++ 60-1441] [04:19:35] Run run_link: Step cf2sw: Completed
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 528.965 ; gain = 0.000 ; free physical = 27595 ; free virtual = 40663
+INFO: [v++ 60-1443] [04:19:35] Run run_link: Step rtd2_system_diagram: Started
+INFO: [v++ 60-1453] Command Line: rtd2SystemDiagram
+INFO: [v++ 60-1454] Run Directory: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/run_link
+INFO: [v++ 60-1441] [04:19:35] Run run_link: Step rtd2_system_diagram: Completed
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.18 . Memory (MB): peak = 528.965 ; gain = 0.000 ; free physical = 27579 ; free virtual = 40647
+INFO: [v++ 60-1443] [04:19:35] Run run_link: Step vpl: Started
+INFO: [v++ 60-1453] Command Line: vpl -t hw_emu -f /opt/Xilinx/2025.2/Vitis/platforms/xilinx_aws-vu47p-f2_202420_2.xpfm -s -g --remote_ip_cache /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/.ipcache --output_dir /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int --log_dir /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/logs/link --report_dir /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/reports/link --config /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/vplConfig.ini -k /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/kernel_info.dat --webtalk_flag Vitis --temp_dir /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link --emulation_mode debug_waveform --no-info --iprepo /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/xo/ip_repo/xilinx_com_hls_matmul_1_0 --messageDb /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/run_link/vpl.pb /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/dr.bd.tcl
+INFO: [v++ 60-1454] Run Directory: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/run_link
+
+****** vpl v2025.2 (64-bit)
+  **** SW Build 6295257 on 2025-11-13-01:29:13
+  **** Start of session at: Mon Dec  7 04:19:36 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: [VPL 60-839] Read in kernel information from file '/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/kernel_info.dat'.
+INFO: [VPL 74-78] Compiler Version string: 2025.2
+INFO: [VPL 60-423]   Target device: xilinx_aws-vu47p-f2_202420_2
+INFO: [VPL 60-1032] Extracting hardware platform to /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/vivado/vpl/.local/hw_platform
+[04:19:42] Run vpl: Step create_project: Started
+Creating Vivado project.
+[04:20:03] Run vpl: Step create_project: Completed
+[04:20:03] Run vpl: Step create_bd: Started
+[04:20:13] Run vpl: Step create_bd: Completed
+[04:20:13] Run vpl: Step update_bd: Started
+[04:20:15] Run vpl: Step update_bd: Completed
+[04:20:15] Run vpl: Step generate_target: Started
+[04:21:31] Run vpl: Step generate_target: RUNNING...
+[04:21:35] Run vpl: Step generate_target: Completed
+[04:21:35] Run vpl: Step config_hw_emu.gen_scripts: Started
+[04:22:03] Run vpl: Step config_hw_emu.gen_scripts: Completed
+[04:22:03] Run vpl: Step config_hw_emu.compile: Started
+[04:23:01] Run vpl: Step config_hw_emu.compile: Completed
+[04:23:01] Run vpl: Step config_hw_emu.elaborate: Started
+Check VPL, containing 4 checks, has run: 0 errors, 59 warning violations
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_s01tr_0 is locked. The IP is locked for the following reason - * IP definition 'SC TRANSACTION_REGULATOR (1.0)' for IP 'bd_387c_s01tr_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_m01bn_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_m01bn_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP pfm_top_axi_vip_0_0 is locked. The IP is locked for the following reason - * IP definition 'AXI Verification IP (1.1)' for IP 'pfm_top_axi_vip_0_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_sbn_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_sbn_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_one_0 is locked. The IP is locked for the following reason - * IP definition 'Constant (1.1)' for IP 'bd_387c_one_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_448f_microblaze_I_0 is locked. The IP is locked for the following reason - * IP definition 'MicroBlaze (11.0)' for IP 'bd_448f_microblaze_I_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_s01mmu_0 is locked. The IP is locked for the following reason - * IP definition 'SC MMU (1.0)' for IP 'bd_387c_s01mmu_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_m01arn_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_m01arn_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_sawn_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_sawn_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_m01s2a_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect SC2AXI Bridge (1.0)' for IP 'bd_387c_m01s2a_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_448f_iomodule_0_0 is locked. The IP is locked for the following reason - * IP definition 'IOModule (3.1)' for IP 'bd_448f_iomodule_0_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_s00tr_0 is locked. The IP is locked for the following reason - * IP definition 'SC TRANSACTION_REGULATOR (1.0)' for IP 'bd_387c_s00tr_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_m00s2a_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect SC2AXI Bridge (1.0)' for IP 'bd_387c_m00s2a_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_m00awn_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_m00awn_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_448f_second_ilmb_cntlr_0 is locked. The IP is locked for the following reason - * IP definition 'LMB BRAM Controller (4.0)' for IP 'bd_448f_second_ilmb_cntlr_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP pfm_top_smartconnect_0_0 is locked. The IP is locked for the following reason - * IP definition 'AXI SmartConnect (1.0)' for IP 'pfm_top_smartconnect_0_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+ * IP 'pfm_top_smartconnect_0_0' contains one or more locked subcores.* Target IP definition 'AXI SmartConnect (1.0)' requires a revision change. Please review the change log before upgrading the IP.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_448f_ilmb_0 is locked. The IP is locked for the following reason - * IP definition 'Local Memory Bus (LMB) 1.0 (3.0)' for IP 'bd_448f_ilmb_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_swn_1 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_swn_1' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_m00e_0 is locked. The IP is locked for the following reason - * IP definition 'SC EXIT (1.0)' for IP 'bd_387c_m00e_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_bsw_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Switchboard (1.0)' for IP 'bd_387c_bsw_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_448f_rst_0_0 is locked. The IP is locked for the following reason - * IP definition 'Processor System Reset (5.0)' for IP 'bd_448f_rst_0_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP pfm_top_psr_dma_pcie_aclk_0 is locked. The IP is locked for the following reason - * IP definition 'Processor System Reset (5.0)' for IP 'pfm_top_psr_dma_pcie_aclk_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_448f_dlmb_0 is locked. The IP is locked for the following reason - * IP definition 'Local Memory Bus (LMB) 1.0 (3.0)' for IP 'bd_448f_dlmb_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_srn_1 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_srn_1' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_s00a2s_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect AXI2SC Bridge (1.0)' for IP 'bd_387c_s00a2s_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_arsw_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Switchboard (1.0)' for IP 'bd_387c_arsw_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_sarn_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_sarn_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_m01e_0 is locked. The IP is locked for the following reason - * IP definition 'SC EXIT (1.0)' for IP 'bd_387c_m01e_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP pfm_top_connect_to_es_cu_0 is locked. The IP is locked for the following reason - * IP definition 'AXI Interconnect (2.1)' for IP 'pfm_top_connect_to_es_cu_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_sbn_1 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_sbn_1' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_psr_aclk_0 is locked. The IP is locked for the following reason - * IP definition 'Processor System Reset (5.0)' for IP 'bd_387c_psr_aclk_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP pfm_top_sim_ddr_0_0_microblaze_mcs is locked. The IP is locked for the following reason - * IP definition 'MicroBlaze MCS (3.0)' for IP 'pfm_top_sim_ddr_0_0_microblaze_mcs' (customized with software release 2024.2) has a different revision in the IP Catalog.
+ * IP 'pfm_top_sim_ddr_0_0_microblaze_mcs' contains one or more locked subcores.* Please upgrade the parent IP 'pfm_top_sim_ddr_0_0'.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_s01sic_0 is locked. The IP is locked for the following reason - * IP definition 'SC SI_CONVERTER (1.0)' for IP 'bd_387c_s01sic_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_m01awn_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_m01awn_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP pfm_top_axi_clock_converter_0_0 is locked. The IP is locked for the following reason - * IP definition 'AXI Clock Converter (2.1)' for IP 'pfm_top_axi_clock_converter_0_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_sawn_1 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_sawn_1' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_m01wn_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_m01wn_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_448f_lmb_bram_I_0 is locked. The IP is locked for the following reason - * IP definition 'Block Memory Generator (8.4)' for IP 'bd_448f_lmb_bram_I_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_s01a2s_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect AXI2SC Bridge (1.0)' for IP 'bd_387c_s01a2s_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_m00wn_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_m00wn_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_m00bn_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_m00bn_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_448f_second_lmb_bram_I_0 is locked. The IP is locked for the following reason - * IP definition 'Block Memory Generator (8.4)' for IP 'bd_448f_second_lmb_bram_I_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_m01rn_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_m01rn_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_448f_ilmb_cntlr_0 is locked. The IP is locked for the following reason - * IP definition 'LMB BRAM Controller (4.0)' for IP 'bd_448f_ilmb_cntlr_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_s00sic_0 is locked. The IP is locked for the following reason - * IP definition 'SC SI_CONVERTER (1.0)' for IP 'bd_387c_s00sic_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_m00rn_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_m00rn_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_m00arn_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_m00arn_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_448f_second_dlmb_cntlr_0 is locked. The IP is locked for the following reason - * IP definition 'LMB BRAM Controller (4.0)' for IP 'bd_448f_second_dlmb_cntlr_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP pfm_top_sim_ddr_0_0 is locked. The IP is locked for the following reason - * IP definition 'DDR4 SDRAM (MIG) (2.2)' for IP 'pfm_top_sim_ddr_0_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+ * IP 'pfm_top_sim_ddr_0_0' contains one or more locked subcores.* Target IP definition 'DDR4 SDRAM (MIG) (2.2)' requires a revision change. Please review the change log before upgrading the IP.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_448f_dlmb_cntlr_0 is locked. The IP is locked for the following reason - * IP definition 'LMB BRAM Controller (4.0)' for IP 'bd_448f_dlmb_cntlr_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_swn_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_swn_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_s00mmu_0 is locked. The IP is locked for the following reason - * IP definition 'SC MMU (1.0)' for IP 'bd_387c_s00mmu_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_awsw_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Switchboard (1.0)' for IP 'bd_387c_awsw_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_sarn_1 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_sarn_1' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP pfm_top_connect_to_es_cu_imp_xbar_0 is locked. The IP is locked for the following reason - * IP definition 'AXI Crossbar (2.1)' for IP 'pfm_top_connect_to_es_cu_imp_xbar_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_wsw_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Switchboard (1.0)' for IP 'bd_387c_wsw_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_srn_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Node (1.0)' for IP 'bd_387c_srn_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP bd_387c_rsw_0 is locked. The IP is locked for the following reason - * IP definition 'SmartConnect Switchboard (1.0)' for IP 'bd_387c_rsw_0' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+WARNING: [IP-LOCK-01] In your vivado project:prj for design:dr the IP pfm_top_sim_ddr_0_0_phy is locked. The IP is locked for the following reason - * IP definition 'DDR4 SDRAM PHY IP (2.2)' for IP 'pfm_top_sim_ddr_0_0_phy' (customized with software release 2024.2) has a different revision in the IP Catalog.
+.
+[04:23:22] Run vpl: Step config_hw_emu.elaborate: Completed
+[04:23:22] Run vpl: FINISHED. Run Status: config_hw_emu.elaborate Complete!
+INFO: [v++ 60-1441] [04:23:23] Run run_link: Step vpl: Completed
+Time (s): cpu = 00:00:04 ; elapsed = 00:03:48 . Memory (MB): peak = 528.965 ; gain = 0.000 ; free physical = 24818 ; free virtual = 39443
+INFO: [v++ 60-1443] [04:23:23] Run run_link: Step rtdgen: Started
+INFO: [v++ 60-1453] Command Line: rtdgen
+INFO: [v++ 60-1454] Run Directory: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/run_link
+INFO: [v++ 60-991] clock name 'kernel_clk/clk' (clock ID '0') is being mapped to clock name 'DATA_CLK' in the xclbin
+INFO: [v++ 60-1230] The compiler selected the following frequencies for the runtime controllable kernel clock(s) and scalable system clock(s): Kernel (DATA) clock: kernel_clk/clk = 75, Kernel (KERNEL) clock: kernel_clk/clk = 75
+INFO: [v++ 60-1453] Command Line: cf2sw -a /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/address_map.xml -sdsl /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/sdsl.dat -xclbin /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/xclbin_orig.xml -rtd /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/matmul.link.rtd -o /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/matmul.link.xml
+INFO: [v++ 60-1652] Cf2sw returned exit code: 0
+WARNING: [v++ 60-1455] Debuggable symbols are not generated successfully, clean up /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/consolidated.cf
+INFO: [v++ 60-1441] [04:23:28] Run run_link: Step rtdgen: Completed
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 528.965 ; gain = 0.000 ; free physical = 25051 ; free virtual = 39722
+INFO: [v++ 60-1443] [04:23:28] Run run_link: Step xclbinutil: Started
+INFO: [v++ 60-1453] Command Line: xclbinutil --add-section BITSTREAM:RAW:/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/behav.xse --force --target hw_emu --key-value SYS:dfx_enable:false --add-section :JSON:/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/matmul.link.rtd --add-section CLOCK_FREQ_TOPOLOGY:JSON:/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/matmul.link_xml.rtd --add-section BUILD_METADATA:JSON:/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/matmul.link_build.rtd --add-section EMBEDDED_METADATA:RAW:/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/matmul.link.xml --add-section SYSTEM_METADATA:RAW:/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/systemDiagramModelSlrBaseAddress.json --key-value SYS:PlatformVBNV:xilinx_aws-vu47p-f2_xdma-shell-v03072517_202420_1 --output /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/./build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul.link.xclbin
+INFO: [v++ 60-1454] Run Directory: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/run_link
+XRT Build Version: 2.20.0 (HEAD)
+       Build Date: 2026-10-16 19:52:57
+          Hash ID: a4d60af463ae44509a92bb608e3fe3b48ea14be0
+Creating a default 'in-memory' xclbin image.
+
+Section: 'BITSTREAM'(0) was successfully added.
+Size   : 48653777 bytes
+Format : RAW
+File   : '/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/behav.xse'
+
+Section: 'MEM_TOPOLOGY'(6) was successfully added.
+Format : JSON
+File   : 'mem_topology'
+
+Section: 'IP_LAYOUT'(8) was successfully added.
+Format : JSON
+File   : 'ip_layout'
+
+Section: 'CONNECTIVITY'(7) was successfully added.
+Format : JSON
+File   : 'connectivity'
+
+Section: 'CLOCK_FREQ_TOPOLOGY'(11) was successfully added.
+Size   : 274 bytes
+Format : JSON
+File   : '/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/matmul.link_xml.rtd'
+
+Section: 'BUILD_METADATA'(14) was successfully added.
+Size   : 2928 bytes
+Format : JSON
+File   : '/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/matmul.link_build.rtd'
+
+Section: 'EMBEDDED_METADATA'(2) was successfully added.
+Size   : 14587 bytes
+Format : RAW
+File   : '/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/matmul.link.xml'
+
+Section: 'SYSTEM_METADATA'(22) was successfully added.
+Size   : 21046 bytes
+Format : RAW
+File   : '/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/int/systemDiagramModelSlrBaseAddress.json'
+Successfully wrote (48711142 bytes) to the output file: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/./build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul.link.xclbin
+Leaving xclbinutil.
+INFO: [v++ 60-1441] [04:23:28] Run run_link: Step xclbinutil: Completed
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.12 . Memory (MB): peak = 528.965 ; gain = 0.000 ; free physical = 25062 ; free virtual = 39782
+INFO: [v++ 60-1443] [04:23:28] Run run_link: Step xclbinutilinfo: Started
+INFO: [v++ 60-1453] Command Line: xclbinutil --quiet --force --info /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/./build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul.link.xclbin.info --input /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/./build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul.link.xclbin
+INFO: [v++ 60-1454] Run Directory: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/link/run_link
+INFO: [v++ 60-1441] [04:23:28] Run run_link: Step xclbinutilinfo: Completed
+Time (s): cpu = 00:00:00.29 ; elapsed = 00:00:00.34 . Memory (MB): peak = 528.965 ; gain = 0.000 ; free physical = 25078 ; free virtual = 39798
+Check POST-VPL, containing 1 checks, has run: 0 errors
+INFO: [v++ 60-244] Generating system estimate report...
+INFO: [v++ 60-1092] Generated system estimate report: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/reports/link/system_estimate_matmul.link.xtxt
+INFO: [v++ 60-586] Created ./build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul.link.xclbin
+INFO: [v++ 60-1307] Run completed. Additional information can be found in:
+	Guidance: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/reports/link/v++_link_matmul.link_guidance.html
+	Steps Log File: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/logs/link/link.steps.log
+
+INFO: [v++ 60-2343] Use the Vitis Unified IDE to visualize and navigate the reports. Run the following command. 
+    vitis -a/ --analyze /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul.link.xclbin.link_summary 
+INFO: [v++ 60-791] Total elapsed time: 0h 4m 6s
+INFO: [v++ 60-1653] Closing dispatch client.
+v++ -p ./build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul.link.xclbin -t hw_emu --platform /opt/Xilinx/2025.2/Vitis/platforms/xilinx_aws-vu47p-f2_202420_2.xpfm --package.out_dir ./package.hw_emu -o ./build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul_app.xclbin
+Option Map File Used: '/opt/Xilinx/2025.2/data/vitis/vpp/optMap.xml'
+
+****** v++ v2025.2 (64-bit)
+  **** SW Build 6295257 on 2025-11-13-01:29:13
+  **** Start of session at: Mon Dec  7 04:23:29 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: [v++ 60-1306] Additional information associated with this v++ package can be found at:
+	Reports: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/_x/reports/package
+	Log files: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/_x/logs/package
+INFO: [v++ 60-1548] Creating build summary session with primary output /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul_app.xclbin.package_summary, at Mon Dec  7 04:23:32 2026
+INFO: [v++ 60-1315] Creating rulecheck session with output '/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/_x/reports/package/v++_package_matmul_app_guidance.html', at Mon Dec  7 04:23:32 2026
+INFO: [v++ 60-895]   Target platform: /opt/Xilinx/2025.2/Vitis/platforms/xilinx_aws-vu47p-f2_202420_2.xpfm
+INFO: [v++ 60-1578]   This platform contains Xilinx Shell Archive '/opt/Xilinx/2025.2/Vitis/platforms/hw/hw.xsa'
+INFO: [v++ 74-78] Compiler Version string: 2025.2
+INFO: [v++ 60-2256] Packaging for hardware emulation
+INFO: [v++ 60-2460] Successfully copied a temporary xclbin to the output xclbin: /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/./build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul_app.xclbin
+INFO: [v++ 60-2343] Use the Vitis Unified IDE to visualize and navigate the reports. Run the following command. 
+    vitis -a/ --analyze /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul_app.xclbin.package_summary 
+INFO: [v++ 60-791] Total elapsed time: 0h 0m 4s
+INFO: [v++ 60-1653] Closing dispatch client.
+emconfigutil --platform /opt/Xilinx/2025.2/Vitis/platforms/xilinx_aws-vu47p-f2_202420_2.xpfm --od ./_x.hw_emu.xilinx_aws-vu47p-f2_202420_2
+
+****** configutil v2025.2 (64-bit)
+  **** SW Build 6295257 on 2025-11-13-01:29:13
+  **** Start of session at: Mon Dec  7 04:23:35 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: [ConfigUtil 60-895]   Target platform: /opt/Xilinx/2025.2/Vitis/platforms/xilinx_aws-vu47p-f2_202420_2.xpfm
+INFO: [ConfigUtil 60-1578]   This platform contains Xilinx Shell Archive '/opt/Xilinx/2025.2/Vitis/platforms/hw/hw.xsa'
+INFO: [ConfigUtil 60-1032] Extracting hardware platform to ./_x.hw_emu.xilinx_aws-vu47p-f2_202420_2
+emulation configuration file `emconfig.json` is created in ./_x.hw_emu.xilinx_aws-vu47p-f2_202420_2 directory 
+cp -rf ./_x.hw_emu.xilinx_aws-vu47p-f2_202420_2/emconfig.json .
+XCL_EMULATION_MODE=hw_emu ./host ./build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul_app.xclbin
+Found Platform
+Platform Name: Xilinx
+INFO: Reading ./build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul_app.xclbin
+Loading: './build_dir.hw_emu.xilinx_aws-vu47p-f2_202420_2/matmul_app.xclbin'
+Trying to program device[0]: xilinx_aws-vu47p-f2_xdma-shell-v03072517_202420_1
+INFO: [HW-EMU 05] Path of the simulation directory : /home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/.run/14830/hw_emu/device0/binary_0/behav_waveform/xsim
+
+ server socket name is	/tmp/ubuntu/device0_0_14830
+INFO: [HW-EMU 01] Hardware emulation runs simulation underneath. Using a large data set will result in long simulation times. It is recommended that a small dataset is used for faster execution. The flow uses approximate models for Global memories and interconnect and hence the performance data generated is approximate.
+configuring dataflow mode with ert polling
+scheduler config ert(1), dataflow(1), slots(16), cudma(0), cuisr(0), cdma(0), cus(1)
+Device[0]: program successful!
+Mode: 8x8
+TEST PASSED
+INFO: [HW-EMU 06-0] Waiting for the simulator process to exit
+INFO: [HW-EMU 06-1] All the simulator processes exited successfully
+INFO: [HW-EMU 07-0] Please refer the path "/home/ubuntu/src/project_data/aws-fpga/vitis/examples/Vitis_Accel_Examples/final_precision/.run/14830/hw_emu/device0/binary_0/behav_waveform/xsim/simulate.log" for more detailed simulation infos, errors and warnings.
