@@ -1,0 +1,1830 @@
+{
+ "conv_in": {
+  "type": "conv",
+  "M": 1024,
+  "K": 27,
+  "N": 128,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "time_embedding.linear_1": {
+  "type": "linear",
+  "M": 1,
+  "K": 128,
+  "N": 512,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "time_embedding.linear_2": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 512,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.0.resnets.0.conv1": {
+  "type": "conv",
+  "M": 1024,
+  "K": 1152,
+  "N": 128,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.0.resnets.0.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 128,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.0.resnets.0.conv2": {
+  "type": "conv",
+  "M": 1024,
+  "K": 1152,
+  "N": 128,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.0.resnets.1.conv1": {
+  "type": "conv",
+  "M": 1024,
+  "K": 1152,
+  "N": 128,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.0.resnets.1.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 128,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.0.resnets.1.conv2": {
+  "type": "conv",
+  "M": 1024,
+  "K": 1152,
+  "N": 128,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.0.downsamplers.0.conv": {
+  "type": "conv",
+  "M": 256,
+  "K": 1152,
+  "N": 128,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   2,
+   2
+  ],
+  "padding": [
+   0,
+   0
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.1.attentions.0.to_q": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.1.attentions.0.to_k": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.1.attentions.0.to_v": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.1.attentions.0.to_out.0": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.1.attentions.1.to_q": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.1.attentions.1.to_k": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.1.attentions.1.to_v": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.1.attentions.1.to_out.0": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.1.resnets.0.conv1": {
+  "type": "conv",
+  "M": 256,
+  "K": 1152,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.1.resnets.0.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.1.resnets.0.conv2": {
+  "type": "conv",
+  "M": 256,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.1.resnets.0.conv_shortcut": {
+  "type": "conv",
+  "M": 256,
+  "K": 128,
+  "N": 256,
+  "kernel": [
+   1,
+   1
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   0,
+   0
+  ],
+  "has_bias": true,
+  "equalized": true
+ },
+ "down_blocks.1.resnets.1.conv1": {
+  "type": "conv",
+  "M": 256,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.1.resnets.1.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.1.resnets.1.conv2": {
+  "type": "conv",
+  "M": 256,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.1.downsamplers.0.conv": {
+  "type": "conv",
+  "M": 64,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   2,
+   2
+  ],
+  "padding": [
+   0,
+   0
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.2.resnets.0.conv1": {
+  "type": "conv",
+  "M": 64,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.2.resnets.0.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.2.resnets.0.conv2": {
+  "type": "conv",
+  "M": 64,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.2.resnets.1.conv1": {
+  "type": "conv",
+  "M": 64,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.2.resnets.1.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.2.resnets.1.conv2": {
+  "type": "conv",
+  "M": 64,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.2.downsamplers.0.conv": {
+  "type": "conv",
+  "M": 16,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   2,
+   2
+  ],
+  "padding": [
+   0,
+   0
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.3.resnets.0.conv1": {
+  "type": "conv",
+  "M": 16,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.3.resnets.0.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.3.resnets.0.conv2": {
+  "type": "conv",
+  "M": 16,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.3.resnets.1.conv1": {
+  "type": "conv",
+  "M": 16,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.3.resnets.1.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "down_blocks.3.resnets.1.conv2": {
+  "type": "conv",
+  "M": 16,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.0.resnets.0.conv1": {
+  "type": "conv",
+  "M": 16,
+  "K": 4608,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.0.resnets.0.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.0.resnets.0.conv2": {
+  "type": "conv",
+  "M": 16,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.0.resnets.0.conv_shortcut": {
+  "type": "conv",
+  "M": 16,
+  "K": 512,
+  "N": 256,
+  "kernel": [
+   1,
+   1
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   0,
+   0
+  ],
+  "has_bias": true,
+  "equalized": true
+ },
+ "up_blocks.0.resnets.1.conv1": {
+  "type": "conv",
+  "M": 16,
+  "K": 4608,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.0.resnets.1.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.0.resnets.1.conv2": {
+  "type": "conv",
+  "M": 16,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.0.resnets.1.conv_shortcut": {
+  "type": "conv",
+  "M": 16,
+  "K": 512,
+  "N": 256,
+  "kernel": [
+   1,
+   1
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   0,
+   0
+  ],
+  "has_bias": true,
+  "equalized": true
+ },
+ "up_blocks.0.resnets.2.conv1": {
+  "type": "conv",
+  "M": 16,
+  "K": 4608,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.0.resnets.2.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.0.resnets.2.conv2": {
+  "type": "conv",
+  "M": 16,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.0.resnets.2.conv_shortcut": {
+  "type": "conv",
+  "M": 16,
+  "K": 512,
+  "N": 256,
+  "kernel": [
+   1,
+   1
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   0,
+   0
+  ],
+  "has_bias": true,
+  "equalized": true
+ },
+ "up_blocks.0.upsamplers.0.conv": {
+  "type": "conv",
+  "M": 64,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.1.resnets.0.conv1": {
+  "type": "conv",
+  "M": 64,
+  "K": 4608,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.1.resnets.0.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.1.resnets.0.conv2": {
+  "type": "conv",
+  "M": 64,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.1.resnets.0.conv_shortcut": {
+  "type": "conv",
+  "M": 64,
+  "K": 512,
+  "N": 256,
+  "kernel": [
+   1,
+   1
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   0,
+   0
+  ],
+  "has_bias": true,
+  "equalized": true
+ },
+ "up_blocks.1.resnets.1.conv1": {
+  "type": "conv",
+  "M": 64,
+  "K": 4608,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.1.resnets.1.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.1.resnets.1.conv2": {
+  "type": "conv",
+  "M": 64,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.1.resnets.1.conv_shortcut": {
+  "type": "conv",
+  "M": 64,
+  "K": 512,
+  "N": 256,
+  "kernel": [
+   1,
+   1
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   0,
+   0
+  ],
+  "has_bias": true,
+  "equalized": true
+ },
+ "up_blocks.1.resnets.2.conv1": {
+  "type": "conv",
+  "M": 64,
+  "K": 4608,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.1.resnets.2.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.1.resnets.2.conv2": {
+  "type": "conv",
+  "M": 64,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.1.resnets.2.conv_shortcut": {
+  "type": "conv",
+  "M": 64,
+  "K": 512,
+  "N": 256,
+  "kernel": [
+   1,
+   1
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   0,
+   0
+  ],
+  "has_bias": true,
+  "equalized": true
+ },
+ "up_blocks.1.upsamplers.0.conv": {
+  "type": "conv",
+  "M": 256,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.attentions.0.to_q": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.attentions.0.to_k": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.attentions.0.to_v": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.attentions.0.to_out.0": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.attentions.1.to_q": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.attentions.1.to_k": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.attentions.1.to_v": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.attentions.1.to_out.0": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.attentions.2.to_q": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.attentions.2.to_k": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.attentions.2.to_v": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.attentions.2.to_out.0": {
+  "type": "linear",
+  "M": 256,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.resnets.0.conv1": {
+  "type": "conv",
+  "M": 256,
+  "K": 4608,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.resnets.0.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.resnets.0.conv2": {
+  "type": "conv",
+  "M": 256,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.resnets.0.conv_shortcut": {
+  "type": "conv",
+  "M": 256,
+  "K": 512,
+  "N": 256,
+  "kernel": [
+   1,
+   1
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   0,
+   0
+  ],
+  "has_bias": true,
+  "equalized": true
+ },
+ "up_blocks.2.resnets.1.conv1": {
+  "type": "conv",
+  "M": 256,
+  "K": 4608,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.resnets.1.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.resnets.1.conv2": {
+  "type": "conv",
+  "M": 256,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.resnets.1.conv_shortcut": {
+  "type": "conv",
+  "M": 256,
+  "K": 512,
+  "N": 256,
+  "kernel": [
+   1,
+   1
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   0,
+   0
+  ],
+  "has_bias": true,
+  "equalized": true
+ },
+ "up_blocks.2.resnets.2.conv1": {
+  "type": "conv",
+  "M": 256,
+  "K": 3456,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.resnets.2.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.resnets.2.conv2": {
+  "type": "conv",
+  "M": 256,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.2.resnets.2.conv_shortcut": {
+  "type": "conv",
+  "M": 256,
+  "K": 384,
+  "N": 256,
+  "kernel": [
+   1,
+   1
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   0,
+   0
+  ],
+  "has_bias": true,
+  "equalized": true
+ },
+ "up_blocks.2.upsamplers.0.conv": {
+  "type": "conv",
+  "M": 1024,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.3.resnets.0.conv1": {
+  "type": "conv",
+  "M": 1024,
+  "K": 3456,
+  "N": 128,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.3.resnets.0.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 128,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.3.resnets.0.conv2": {
+  "type": "conv",
+  "M": 1024,
+  "K": 1152,
+  "N": 128,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.3.resnets.0.conv_shortcut": {
+  "type": "conv",
+  "M": 1024,
+  "K": 384,
+  "N": 128,
+  "kernel": [
+   1,
+   1
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   0,
+   0
+  ],
+  "has_bias": true,
+  "equalized": true
+ },
+ "up_blocks.3.resnets.1.conv1": {
+  "type": "conv",
+  "M": 1024,
+  "K": 2304,
+  "N": 128,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.3.resnets.1.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 128,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.3.resnets.1.conv2": {
+  "type": "conv",
+  "M": 1024,
+  "K": 1152,
+  "N": 128,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.3.resnets.1.conv_shortcut": {
+  "type": "conv",
+  "M": 1024,
+  "K": 256,
+  "N": 128,
+  "kernel": [
+   1,
+   1
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   0,
+   0
+  ],
+  "has_bias": true,
+  "equalized": true
+ },
+ "up_blocks.3.resnets.2.conv1": {
+  "type": "conv",
+  "M": 1024,
+  "K": 2304,
+  "N": 128,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.3.resnets.2.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 128,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.3.resnets.2.conv2": {
+  "type": "conv",
+  "M": 1024,
+  "K": 1152,
+  "N": 128,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "up_blocks.3.resnets.2.conv_shortcut": {
+  "type": "conv",
+  "M": 1024,
+  "K": 256,
+  "N": 128,
+  "kernel": [
+   1,
+   1
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   0,
+   0
+  ],
+  "has_bias": true,
+  "equalized": true
+ },
+ "mid_block.attentions.0.to_q": {
+  "type": "linear",
+  "M": 16,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "mid_block.attentions.0.to_k": {
+  "type": "linear",
+  "M": 16,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "mid_block.attentions.0.to_v": {
+  "type": "linear",
+  "M": 16,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "mid_block.attentions.0.to_out.0": {
+  "type": "linear",
+  "M": 16,
+  "K": 256,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "mid_block.resnets.0.conv1": {
+  "type": "conv",
+  "M": 16,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "mid_block.resnets.0.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "mid_block.resnets.0.conv2": {
+  "type": "conv",
+  "M": 16,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "mid_block.resnets.1.conv1": {
+  "type": "conv",
+  "M": 16,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "mid_block.resnets.1.time_emb_proj": {
+  "type": "linear",
+  "M": 1,
+  "K": 512,
+  "N": 256,
+  "kernel": null,
+  "stride": null,
+  "padding": null,
+  "has_bias": true,
+  "equalized": false
+ },
+ "mid_block.resnets.1.conv2": {
+  "type": "conv",
+  "M": 16,
+  "K": 2304,
+  "N": 256,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ },
+ "conv_out": {
+  "type": "conv",
+  "M": 1024,
+  "K": 1152,
+  "N": 3,
+  "kernel": [
+   3,
+   3
+  ],
+  "stride": [
+   1,
+   1
+  ],
+  "padding": [
+   1,
+   1
+  ],
+  "has_bias": true,
+  "equalized": false
+ }
+}

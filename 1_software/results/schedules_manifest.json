@@ -1,0 +1,202 @@
+{
+ "num_steps": 50,
+ "steps_per_bucket": 5,
+ "num_buckets": 10,
+ "bucket_0": "noisiest (t=T)",
+ "bit_values_used_for_schedules": [
+  8,
+  4
+ ],
+ "weights": "INT8 per-output-channel, fixed",
+ "protected_layers": [
+  "conv_in",
+  "time_embedding.linear_2",
+  "down_blocks.0.resnets.0.time_emb_proj",
+  "down_blocks.0.resnets.0.conv2",
+  "down_blocks.0.downsamplers.0.conv",
+  "down_blocks.1.attentions.1.to_out.0",
+  "down_blocks.1.resnets.0.conv1",
+  "down_blocks.1.resnets.0.conv_shortcut",
+  "down_blocks.1.downsamplers.0.conv",
+  "down_blocks.2.resnets.0.conv1",
+  "up_blocks.2.resnets.0.conv1",
+  "up_blocks.2.upsamplers.0.conv",
+  "up_blocks.3.resnets.0.conv_shortcut",
+  "up_blocks.3.resnets.1.conv_shortcut",
+  "up_blocks.3.resnets.2.conv_shortcut",
+  "conv_out"
+ ],
+ "final_configs": [
+  "fp32",
+  "w8a8",
+  "per_layer_K3",
+  "per_timestep_K3",
+  "layer_timestep_K3"
+ ],
+ "schedules": {
+  "w8a8": {
+   "file": "schedule_w8a8.json",
+   "family": "w8a8",
+   "fid_2k": 26.334337396864953,
+   "frac4_mac": 0.0,
+   "frac4_cells": 0.0,
+   "mean_act_bits_mac": 8.0,
+   "ideal_speedup": 1.0,
+   "fid_5k": 17.36204863451178,
+   "note": ""
+  },
+  "w8a6": {
+   "file": "schedule_w8a6.json",
+   "family": "w8a6",
+   "fid_2k": 42.2028747419464,
+   "frac4_mac": 0.0,
+   "frac4_cells": 0.0,
+   "mean_act_bits_mac": 6.0,
+   "ideal_speedup": 1.0,
+   "note": "diagnostic only (no 6-bit hardware mode)"
+  },
+  "w8a4": {
+   "file": "schedule_w8a4.json",
+   "family": "w8a4",
+   "fid_2k": 169.45588001240424,
+   "frac4_mac": 1.0,
+   "frac4_cells": 1.0,
+   "mean_act_bits_mac": 4.0,
+   "ideal_speedup": 2.0,
+   "note": ""
+  },
+  "w8a4_protected": {
+   "file": "schedule_w8a4_protected.json",
+   "family": "w8a4_protected",
+   "fid_2k": 76.38285387035717,
+   "frac4_mac": 0.7694531047025202,
+   "frac4_cells": 0.8584070796460177,
+   "mean_act_bits_mac": 4.922187581189919,
+   "ideal_speedup": 1.6252936053416378,
+   "note": ""
+  },
+  "per_timestep_K5": {
+   "file": "schedule_per_timestep_K5.json",
+   "family": "per_timestep",
+   "fid_2k": 35.55844247684922,
+   "frac4_mac": 0.3847265523512601,
+   "frac4_cells": 0.42920353982300885,
+   "mean_act_bits_mac": 6.46109379059496,
+   "ideal_speedup": 1.23818044734858,
+   "note": ""
+  },
+  "per_layer_K5": {
+   "file": "schedule_per_layer_K5.json",
+   "family": "per_layer",
+   "fid_2k": 35.21343551916806,
+   "frac4_mac": 0.38659392049883085,
+   "frac4_cells": 0.08849557522123894,
+   "mean_act_bits_mac": 6.453624318004676,
+   "ideal_speedup": 1.2396135265700483,
+   "note": ""
+  },
+  "layer_timestep_K5": {
+   "file": "schedule_layer_timestep_K5.json",
+   "family": "layer_timestep",
+   "fid_2k": 32.899819817918114,
+   "frac4_mac": 0.3849311509482983,
+   "frac4_cells": 0.10973451327433628,
+   "mean_act_bits_mac": 6.460275396206807,
+   "ideal_speedup": 1.2383373013319605,
+   "note": ""
+  },
+  "per_timestep_K3": {
+   "file": "schedule_per_timestep_K3.json",
+   "family": "per_timestep",
+   "fid_2k": 47.92558844844774,
+   "frac4_mac": 0.5386171732917641,
+   "frac4_cells": 0.6008849557522123,
+   "mean_act_bits_mac": 5.845531306832943,
+   "ideal_speedup": 1.368566787188131,
+   "fid_5k": 38.828421965761436,
+   "note": ""
+  },
+  "per_layer_K3": {
+   "file": "schedule_per_layer_K3.json",
+   "family": "per_layer",
+   "fid_2k": 43.44555488412959,
+   "frac4_mac": 0.5390144626309864,
+   "frac4_cells": 0.1504424778761062,
+   "mean_act_bits_mac": 5.843942149476054,
+   "ideal_speedup": 1.3689389448725546,
+   "fid_5k": 34.75617791411855,
+   "note": ""
+  },
+  "layer_timestep_K3": {
+   "file": "schedule_layer_timestep_K3.json",
+   "family": "layer_timestep",
+   "fid_2k": 39.994263926715746,
+   "frac4_mac": 0.5391183857278947,
+   "frac4_cells": 0.18053097345132743,
+   "mean_act_bits_mac": 5.843526457088421,
+   "ideal_speedup": 1.3690363274210378,
+   "fid_5k": 31.149359664324095,
+   "note": ""
+  },
+  "per_timestep_K1": {
+   "file": "schedule_per_timestep_K1.json",
+   "family": "per_timestep",
+   "fid_2k": 63.4630052102915,
+   "frac4_mac": 0.6925077942322682,
+   "frac4_cells": 0.772566371681416,
+   "mean_act_bits_mac": 5.229968823070927,
+   "ideal_speedup": 1.5296458297628186,
+   "note": ""
+  },
+  "per_layer_K1": {
+   "file": "schedule_per_layer_K1.json",
+   "family": "per_layer",
+   "fid_2k": 49.94963205714379,
+   "frac4_mac": 0.6925175370226033,
+   "frac4_cells": 0.3805309734513274,
+   "mean_act_bits_mac": 5.229929851909587,
+   "ideal_speedup": 1.5296572280178837,
+   "note": ""
+  },
+  "layer_timestep_K1": {
+   "file": "schedule_layer_timestep_K1.json",
+   "family": "layer_timestep",
+   "fid_2k": 51.73239085407249,
+   "frac4_mac": 0.692526197280679,
+   "frac4_cells": 0.3663716814159292,
+   "mean_act_bits_mac": 5.2298952108772845,
+   "ideal_speedup": 1.5296673599427715,
+   "note": ""
+  },
+  "mseranked_per_timestep_K5": {
+   "file": "schedule_mseranked_per_timestep_K5.json",
+   "family": "mseranked_per_timestep",
+   "fid_2k": 68.4932508785887,
+   "frac4_mac": 0.3868050142894258,
+   "frac4_cells": 0.4469026548672566,
+   "mean_act_bits_mac": 6.452779942842296,
+   "ideal_speedup": 1.2397757355531622,
+   "note": "comparison only: ranked by pixel MSE"
+  },
+  "mseranked_per_layer_K5": {
+   "file": "schedule_mseranked_per_layer_K5.json",
+   "family": "mseranked_per_layer",
+   "fid_2k": 36.179925006991255,
+   "frac4_mac": 0.3874599463063999,
+   "frac4_cells": 0.11504424778761062,
+   "mean_act_bits_mac": 6.4501602147744,
+   "ideal_speedup": 1.240279269602578,
+   "note": "comparison only: ranked by pixel MSE"
+  },
+  "mseranked_layer_timestep_K5": {
+   "file": "schedule_mseranked_layer_timestep_K5.json",
+   "family": "mseranked_layer_timestep",
+   "fid_2k": 52.33217560633875,
+   "frac4_mac": 0.3895210877284143,
+   "frac4_cells": 0.2336283185840708,
+   "mean_act_bits_mac": 6.441915649086343,
+   "ideal_speedup": 1.2418666179111861,
+   "note": "comparison only: ranked by pixel MSE"
+  }
+ }
+}

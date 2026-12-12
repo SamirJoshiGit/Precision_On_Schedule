@@ -1,0 +1,9 @@
+{
+ "clock_hz": 75000000.0,
+ "cycles_per_pass_8bit": 98.13868227857401,
+ "cycles_per_pass_4bit_packed": 114.32061599366055,
+ "cycles_per_tile_overhead": 100.02340870702865,
+ "cycles_per_call_overhead": 2256.5802062257094,
+ "max_fit_error": 0.010032455469451754,
+ "calls_used": 13
+}

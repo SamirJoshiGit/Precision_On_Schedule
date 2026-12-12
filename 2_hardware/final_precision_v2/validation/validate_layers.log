@@ -1,0 +1,25 @@
+Part 1: every test case through the top-level kernel (full layer)
+case                                           mode                M x K x N mismatches  max |sum| vs PyTorch  result
+down_blocks.0.resnets.0.conv1__b0__a4          8x4 packed      1024x1152x128          0      22246   9.98e-07  PASS
+down_blocks.0.resnets.0.conv1__b0__a8          8x8             1024x1152x128          0     185413   7.09e-07  PASS
+down_blocks.0.resnets.0.conv1__b8__a4          8x4 packed      1024x1152x128          0      20433   9.47e-07  PASS
+down_blocks.0.resnets.0.conv1__b8__a8          8x8             1024x1152x128          0     169579   1.43e-06  PASS
+down_blocks.1.attentions.1.to_v__b0__a4        8x4 packed        256x256x256          0       9297   3.70e-07  PASS
+down_blocks.1.attentions.1.to_v__b0__a8        8x8               256x256x256          0      78946   6.11e-07  PASS
+down_blocks.1.attentions.1.to_v__b8__a4        8x4 packed        256x256x256          0       9647   4.17e-07  PASS
+down_blocks.1.attentions.1.to_v__b8__a8        8x8               256x256x256          0      77897   6.33e-07  PASS
+up_blocks.3.resnets.0.conv1__b0__a4            8x4 packed      1024x3456x128          0      15457   2.20e-06  PASS
+up_blocks.3.resnets.0.conv1__b0__a8            8x8             1024x3456x128          0     132213   2.48e-06  PASS
+up_blocks.3.resnets.0.conv1__b8__a4            8x4 packed      1024x3456x128          0      28476   1.45e-06  PASS
+up_blocks.3.resnets.0.conv1__b8__a8            8x8             1024x3456x128          0     168783   1.87e-06  PASS
+
+Part 2: mode driven by the bit table ../track_b_handoff/schedule_layer_timestep_K3.json
+layer                              bucket table bits kernel mode  mismatches vs PyTorch  result
+down_blocks.0.resnets.0.conv1           0          8 0 (8x8)               0   7.09e-07  PASS
+down_blocks.0.resnets.0.conv1           8          4 1 (8x4)               0   9.47e-07  PASS
+up_blocks.3.resnets.0.conv1             0          4 1 (8x4)               0   2.20e-06  PASS
+up_blocks.3.resnets.0.conv1             8          4 1 (8x4)               0   1.45e-06  PASS
+down_blocks.1.attentions.1.to_v         0          8 0 (8x8)               0   6.11e-07  PASS
+down_blocks.1.attentions.1.to_v         8          8 0 (8x8)               0   6.33e-07  PASS
+
+ALL PASS

@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+# full 113-layer test export (340 MB), regenerate with export_all_layers_standalone.py
+1_software/layer_tests_all/cases/
+# Vitis build output
+_x*/
+build_dir.*/
+.run/
+*.xclbin

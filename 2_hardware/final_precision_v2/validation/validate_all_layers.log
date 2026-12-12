@@ -1,0 +1,688 @@
+Part 1: every test case through the top-level kernel (full layer)
+case                                           mode                M x K x N mismatches  max |sum| vs PyTorch  result
+conv_in__b0__a4                                8x4 packed        1024x27x128          0       4021   1.59e-07  PASS
+conv_in__b0__a8                                8x8               1024x27x128          0      44999   2.38e-07  PASS
+conv_in__b8__a4                                8x4 packed        1024x27x128          0       5804   2.44e-07  PASS
+conv_in__b8__a8                                8x8               1024x27x128          0      65717   2.40e-07  PASS
+conv_out__b0__a4                               8x4 packed        1024x1152x3          0      15226   1.17e-06  PASS
+conv_out__b0__a8                               8x8               1024x1152x3          0     122559   9.16e-07  PASS
+conv_out__b8__a4                               8x4 packed        1024x1152x3          0      22361   7.31e-07  PASS
+conv_out__b8__a8                               8x8               1024x1152x3          0     135409   8.72e-07  PASS
+down_blocks.0.downsamplers.0.conv__b0__a4      8x4 packed       256x1152x128          0      20954   6.74e-07  PASS
+down_blocks.0.downsamplers.0.conv__b0__a8      8x8              256x1152x128          0     172346   6.99e-07  PASS
+down_blocks.0.downsamplers.0.conv__b8__a4      8x4 packed       256x1152x128          0      13474   1.10e-06  PASS
+down_blocks.0.downsamplers.0.conv__b8__a8      8x8              256x1152x128          0     128325   9.93e-07  PASS
+down_blocks.0.resnets.0.conv1__b0__a4          8x4 packed      1024x1152x128          0      22246   9.98e-07  PASS
+down_blocks.0.resnets.0.conv1__b0__a8          8x8             1024x1152x128          0     185413   7.09e-07  PASS
+down_blocks.0.resnets.0.conv1__b8__a4          8x4 packed      1024x1152x128          0      20433   9.47e-07  PASS
+down_blocks.0.resnets.0.conv1__b8__a8          8x8             1024x1152x128          0     169579   1.43e-06  PASS
+down_blocks.0.resnets.0.conv2__b0__a4          8x4 packed      1024x1152x128          0      14272   1.03e-06  PASS
+down_blocks.0.resnets.0.conv2__b0__a8          8x8             1024x1152x128          0      82039   1.21e-06  PASS
+down_blocks.0.resnets.0.conv2__b8__a4          8x4 packed      1024x1152x128          0      16240   1.09e-06  PASS
+down_blocks.0.resnets.0.conv2__b8__a8          8x8             1024x1152x128          0      71383   1.40e-06  PASS
+down_blocks.0.resnets.0.time_emb_proj__b0__a4  8x4 packed          1x512x128          0       2626   7.94e-08  PASS
+down_blocks.0.resnets.0.time_emb_proj__b0__a8  8x8                 1x512x128          0      53771   8.22e-08  PASS
+down_blocks.0.resnets.0.time_emb_proj__b8__a4  8x4 packed          1x512x128          0       3935   1.03e-07  PASS
+down_blocks.0.resnets.0.time_emb_proj__b8__a8  8x8                 1x512x128          0      67513   8.45e-08  PASS
+down_blocks.0.resnets.1.conv1__b0__a4          8x4 packed      1024x1152x128          0      15389   9.03e-07  PASS
+down_blocks.0.resnets.1.conv1__b0__a8          8x8             1024x1152x128          0     144538   1.22e-06  PASS
+down_blocks.0.resnets.1.conv1__b8__a4          8x4 packed      1024x1152x128          0      16339   1.46e-06  PASS
+down_blocks.0.resnets.1.conv1__b8__a8          8x8             1024x1152x128          0     123461   1.33e-06  PASS
+down_blocks.0.resnets.1.conv2__b0__a4          8x4 packed      1024x1152x128          0      32286   9.97e-07  PASS
+down_blocks.0.resnets.1.conv2__b0__a8          8x8             1024x1152x128          0     230092   1.46e-06  PASS
+down_blocks.0.resnets.1.conv2__b8__a4          8x4 packed      1024x1152x128          0      16054   1.02e-06  PASS
+down_blocks.0.resnets.1.conv2__b8__a8          8x8             1024x1152x128          0      92545   1.12e-06  PASS
+down_blocks.0.resnets.1.time_emb_proj__b0__a4  8x4 packed          1x512x128          0       2738   1.10e-07  PASS
+down_blocks.0.resnets.1.time_emb_proj__b0__a8  8x8                 1x512x128          0      55669   3.92e-08  PASS
+down_blocks.0.resnets.1.time_emb_proj__b8__a4  8x4 packed          1x512x128          0       3511   1.33e-07  PASS
+down_blocks.0.resnets.1.time_emb_proj__b8__a8  8x8                 1x512x128          0      61650   9.56e-08  PASS
+down_blocks.1.attentions.0.to_k__b0__a4        8x4 packed        256x256x256          0       6872   5.37e-07  PASS
+down_blocks.1.attentions.0.to_k__b0__a8        8x8               256x256x256          0      58785   4.95e-07  PASS
+down_blocks.1.attentions.0.to_k__b8__a4        8x4 packed        256x256x256          0      13074   5.63e-07  PASS
+down_blocks.1.attentions.0.to_k__b8__a8        8x8               256x256x256          0     117394   8.07e-07  PASS
+down_blocks.1.attentions.0.to_out.0__b0__a4    8x4 packed        256x256x256          0      10237   6.64e-07  PASS
+down_blocks.1.attentions.0.to_out.0__b0__a8    8x8               256x256x256          0      86714   9.37e-07  PASS
+down_blocks.1.attentions.0.to_out.0__b8__a4    8x4 packed        256x256x256          0       6053   4.80e-07  PASS
+down_blocks.1.attentions.0.to_out.0__b8__a8    8x8               256x256x256          0      68867   6.34e-07  PASS
+down_blocks.1.attentions.0.to_q__b0__a4        8x4 packed        256x256x256          0      10403   3.73e-07  PASS
+down_blocks.1.attentions.0.to_q__b0__a8        8x8               256x256x256          0      84163   8.17e-07  PASS
+down_blocks.1.attentions.0.to_q__b8__a4        8x4 packed        256x256x256          0      15126   5.58e-07  PASS
+down_blocks.1.attentions.0.to_q__b8__a8        8x8               256x256x256          0     135781   4.47e-07  PASS
+down_blocks.1.attentions.0.to_v__b0__a4        8x4 packed        256x256x256          0      11849   3.07e-07  PASS
+down_blocks.1.attentions.0.to_v__b0__a8        8x8               256x256x256          0     104613   5.92e-07  PASS
+down_blocks.1.attentions.0.to_v__b8__a4        8x4 packed        256x256x256          0      13543   5.51e-07  PASS
+down_blocks.1.attentions.0.to_v__b8__a8        8x8               256x256x256          0     119548   5.77e-07  PASS
+down_blocks.1.attentions.1.to_k__b0__a4        8x4 packed        256x256x256          0       6910   5.67e-07  PASS
+down_blocks.1.attentions.1.to_k__b0__a8        8x8               256x256x256          0      54195   5.84e-07  PASS
+down_blocks.1.attentions.1.to_k__b8__a4        8x4 packed        256x256x256          0       8514   3.86e-07  PASS
+down_blocks.1.attentions.1.to_k__b8__a8        8x8               256x256x256          0      92242   4.19e-07  PASS
+down_blocks.1.attentions.1.to_out.0__b0__a4    8x4 packed        256x256x256          0      12704   5.29e-07  PASS
+down_blocks.1.attentions.1.to_out.0__b0__a8    8x8               256x256x256          0     156049   6.29e-07  PASS
+down_blocks.1.attentions.1.to_out.0__b8__a4    8x4 packed        256x256x256          0       7454   5.74e-07  PASS
+down_blocks.1.attentions.1.to_out.0__b8__a8    8x8               256x256x256          0      64317   7.39e-07  PASS
+down_blocks.1.attentions.1.to_q__b0__a4        8x4 packed        256x256x256          0       8237   5.84e-07  PASS
+down_blocks.1.attentions.1.to_q__b0__a8        8x8               256x256x256          0      64072   4.58e-07  PASS
+down_blocks.1.attentions.1.to_q__b8__a4        8x4 packed        256x256x256          0       9249   5.07e-07  PASS
+down_blocks.1.attentions.1.to_q__b8__a8        8x8               256x256x256          0      85385   4.70e-07  PASS
+down_blocks.1.attentions.1.to_v__b0__a4        8x4 packed        256x256x256          0       9297   3.70e-07  PASS
+down_blocks.1.attentions.1.to_v__b0__a8        8x8               256x256x256          0      78946   6.11e-07  PASS
+down_blocks.1.attentions.1.to_v__b8__a4        8x4 packed        256x256x256          0       9647   4.17e-07  PASS
+down_blocks.1.attentions.1.to_v__b8__a8        8x8               256x256x256          0      77897   6.33e-07  PASS
+down_blocks.1.downsamplers.0.conv__b0__a4      8x4 packed        64x2304x256          0      17436   1.62e-06  PASS
+down_blocks.1.downsamplers.0.conv__b0__a8      8x8               64x2304x256          0     129127   2.16e-06  PASS
+down_blocks.1.downsamplers.0.conv__b8__a4      8x4 packed        64x2304x256          0      31937   1.28e-06  PASS
+down_blocks.1.downsamplers.0.conv__b8__a8      8x8               64x2304x256          0     245460   1.14e-06  PASS
+down_blocks.1.resnets.0.conv1__b0__a4          8x4 packed       256x1152x256          0      18639   9.46e-07  PASS
+down_blocks.1.resnets.0.conv1__b0__a8          8x8              256x1152x256          0     163267   1.27e-06  PASS
+down_blocks.1.resnets.0.conv1__b8__a4          8x4 packed       256x1152x256          0      21122   1.12e-06  PASS
+down_blocks.1.resnets.0.conv1__b8__a8          8x8              256x1152x256          0     183344   1.08e-06  PASS
+down_blocks.1.resnets.0.conv2__b0__a4          8x4 packed       256x2304x256          0      14635   1.21e-06  PASS
+down_blocks.1.resnets.0.conv2__b0__a8          8x8              256x2304x256          0      91010   2.02e-06  PASS
+down_blocks.1.resnets.0.conv2__b8__a4          8x4 packed       256x2304x256          0      26346   2.13e-06  PASS
+down_blocks.1.resnets.0.conv2__b8__a8          8x8              256x2304x256          0     116927   1.68e-06  PASS
+down_blocks.1.resnets.0.conv_shortcut__b0__a4  8x4 packed        256x128x256          0       5329   5.19e-07  PASS
+down_blocks.1.resnets.0.conv_shortcut__b0__a8  8x8               256x128x256          0      42300   3.54e-07  PASS
+down_blocks.1.resnets.0.conv_shortcut__b8__a4  8x4 packed        256x128x256          0       5520   3.79e-07  PASS
+down_blocks.1.resnets.0.conv_shortcut__b8__a8  8x8               256x128x256          0      57880   3.49e-07  PASS
+down_blocks.1.resnets.0.time_emb_proj__b0__a4  8x4 packed          1x512x256          0       2745   8.33e-08  PASS
+down_blocks.1.resnets.0.time_emb_proj__b0__a8  8x8                 1x512x256          0      54560   6.20e-08  PASS
+down_blocks.1.resnets.0.time_emb_proj__b8__a4  8x4 packed          1x512x256          0       3381   1.26e-07  PASS
+down_blocks.1.resnets.0.time_emb_proj__b8__a8  8x8                 1x512x256          0      54387   5.44e-08  PASS
+down_blocks.1.resnets.1.conv1__b0__a4          8x4 packed       256x2304x256          0      19171   9.73e-07  PASS
+down_blocks.1.resnets.1.conv1__b0__a8          8x8              256x2304x256          0     142924   1.74e-06  PASS
+down_blocks.1.resnets.1.conv1__b8__a4          8x4 packed       256x2304x256          0      25251   1.65e-06  PASS
+down_blocks.1.resnets.1.conv1__b8__a8          8x8              256x2304x256          0     200178   1.44e-06  PASS
+down_blocks.1.resnets.1.conv2__b0__a4          8x4 packed       256x2304x256          0      18315   1.32e-06  PASS
+down_blocks.1.resnets.1.conv2__b0__a8          8x8              256x2304x256          0     104553   1.91e-06  PASS
+down_blocks.1.resnets.1.conv2__b8__a4          8x4 packed       256x2304x256          0      12899   1.55e-06  PASS
+down_blocks.1.resnets.1.conv2__b8__a8          8x8              256x2304x256          0      70145   1.68e-06  PASS
+down_blocks.1.resnets.1.time_emb_proj__b0__a4  8x4 packed          1x512x256          0       2812   6.41e-08  PASS
+down_blocks.1.resnets.1.time_emb_proj__b0__a8  8x8                 1x512x256          0      57170   3.03e-08  PASS
+down_blocks.1.resnets.1.time_emb_proj__b8__a4  8x4 packed          1x512x256          0       3586   3.39e-08  PASS
+down_blocks.1.resnets.1.time_emb_proj__b8__a8  8x8                 1x512x256          0      58336   7.99e-08  PASS
+down_blocks.2.downsamplers.0.conv__b0__a4      8x4 packed        16x2304x256          0      21959   1.73e-06  PASS
+down_blocks.2.downsamplers.0.conv__b0__a8      8x8               16x2304x256          0     206287   1.37e-06  PASS
+down_blocks.2.downsamplers.0.conv__b8__a4      8x4 packed        16x2304x256          0      23969   1.96e-06  PASS
+down_blocks.2.downsamplers.0.conv__b8__a8      8x8               16x2304x256          0     216017   1.35e-06  PASS
+down_blocks.2.resnets.0.conv1__b0__a4          8x4 packed        64x2304x256          0      20434   1.69e-06  PASS
+down_blocks.2.resnets.0.conv1__b0__a8          8x8               64x2304x256          0     192198   1.15e-06  PASS
+down_blocks.2.resnets.0.conv1__b8__a4          8x4 packed        64x2304x256          0      36541   9.47e-07  PASS
+down_blocks.2.resnets.0.conv1__b8__a8          8x8               64x2304x256          0     308113   1.68e-06  PASS
+down_blocks.2.resnets.0.conv2__b0__a4          8x4 packed        64x2304x256          0      16417   1.56e-06  PASS
+down_blocks.2.resnets.0.conv2__b0__a8          8x8               64x2304x256          0     144923   1.57e-06  PASS
+down_blocks.2.resnets.0.conv2__b8__a4          8x4 packed        64x2304x256          0      13410   1.54e-06  PASS
+down_blocks.2.resnets.0.conv2__b8__a8          8x8               64x2304x256          0      88582   1.35e-06  PASS
+down_blocks.2.resnets.0.time_emb_proj__b0__a4  8x4 packed          1x512x256          0       2645   1.17e-07  PASS
+down_blocks.2.resnets.0.time_emb_proj__b0__a8  8x8                 1x512x256          0      54542   1.07e-07  PASS
+down_blocks.2.resnets.0.time_emb_proj__b8__a4  8x4 packed          1x512x256          0       3585   1.00e-07  PASS
+down_blocks.2.resnets.0.time_emb_proj__b8__a8  8x8                 1x512x256          0      58416   1.70e-07  PASS
+down_blocks.2.resnets.1.conv1__b0__a4          8x4 packed        64x2304x256          0      19370   1.22e-06  PASS
+down_blocks.2.resnets.1.conv1__b0__a8          8x8               64x2304x256          0     198899   1.59e-06  PASS
+down_blocks.2.resnets.1.conv1__b8__a4          8x4 packed        64x2304x256          0      25105   1.24e-06  PASS
+down_blocks.2.resnets.1.conv1__b8__a8          8x8               64x2304x256          0     180498   1.87e-06  PASS
+down_blocks.2.resnets.1.conv2__b0__a4          8x4 packed        64x2304x256          0      11401   9.27e-07  PASS
+down_blocks.2.resnets.1.conv2__b0__a8          8x8               64x2304x256          0     102694   1.56e-06  PASS
+down_blocks.2.resnets.1.conv2__b8__a4          8x4 packed        64x2304x256          0      16971   7.97e-07  PASS
+down_blocks.2.resnets.1.conv2__b8__a8          8x8               64x2304x256          0     109821   1.07e-06  PASS
+down_blocks.2.resnets.1.time_emb_proj__b0__a4  8x4 packed          1x512x256          0       2668   7.95e-08  PASS
+down_blocks.2.resnets.1.time_emb_proj__b0__a8  8x8                 1x512x256          0      52775   5.87e-08  PASS
+down_blocks.2.resnets.1.time_emb_proj__b8__a4  8x4 packed          1x512x256          0       3426   9.86e-08  PASS
+down_blocks.2.resnets.1.time_emb_proj__b8__a8  8x8                 1x512x256          0      58749   1.15e-07  PASS
+down_blocks.3.resnets.0.conv1__b0__a4          8x4 packed        16x2304x256          0      14515   1.14e-06  PASS
+down_blocks.3.resnets.0.conv1__b0__a8          8x8               16x2304x256          0     154150   1.30e-06  PASS
+down_blocks.3.resnets.0.conv1__b8__a4          8x4 packed        16x2304x256          0      16097   1.12e-06  PASS
+down_blocks.3.resnets.0.conv1__b8__a8          8x8               16x2304x256          0     141532   1.41e-06  PASS
+down_blocks.3.resnets.0.conv2__b0__a4          8x4 packed        16x2304x256          0      13833   1.29e-06  PASS
+down_blocks.3.resnets.0.conv2__b0__a8          8x8               16x2304x256          0     107399   9.87e-07  PASS
+down_blocks.3.resnets.0.conv2__b8__a4          8x4 packed        16x2304x256          0      13004   1.98e-06  PASS
+down_blocks.3.resnets.0.conv2__b8__a8          8x8               16x2304x256          0      93312   1.68e-06  PASS
+down_blocks.3.resnets.0.time_emb_proj__b0__a4  8x4 packed          1x512x256          0       2314   1.26e-07  PASS
+down_blocks.3.resnets.0.time_emb_proj__b0__a8  8x8                 1x512x256          0      43772   1.07e-07  PASS
+down_blocks.3.resnets.0.time_emb_proj__b8__a4  8x4 packed          1x512x256          0       2903   1.74e-07  PASS
+down_blocks.3.resnets.0.time_emb_proj__b8__a8  8x8                 1x512x256          0      45793   1.64e-07  PASS
+down_blocks.3.resnets.1.conv1__b0__a4          8x4 packed        16x2304x256          0      16103   1.29e-06  PASS
+down_blocks.3.resnets.1.conv1__b0__a8          8x8               16x2304x256          0     149391   1.27e-06  PASS
+down_blocks.3.resnets.1.conv1__b8__a4          8x4 packed        16x2304x256          0      15814   1.24e-06  PASS
+down_blocks.3.resnets.1.conv1__b8__a8          8x8               16x2304x256          0     126521   1.60e-06  PASS
+down_blocks.3.resnets.1.conv2__b0__a4          8x4 packed        16x2304x256          0      12710   8.65e-07  PASS
+down_blocks.3.resnets.1.conv2__b0__a8          8x8               16x2304x256          0      77869   1.64e-06  PASS
+down_blocks.3.resnets.1.conv2__b8__a4          8x4 packed        16x2304x256          0       9403   1.66e-06  PASS
+down_blocks.3.resnets.1.conv2__b8__a8          8x8               16x2304x256          0      66754   1.43e-06  PASS
+down_blocks.3.resnets.1.time_emb_proj__b0__a4  8x4 packed          1x512x256          0       2252   1.53e-07  PASS
+down_blocks.3.resnets.1.time_emb_proj__b0__a8  8x8                 1x512x256          0      45708   1.15e-07  PASS
+down_blocks.3.resnets.1.time_emb_proj__b8__a4  8x4 packed          1x512x256          0       3111   1.31e-07  PASS
+down_blocks.3.resnets.1.time_emb_proj__b8__a8  8x8                 1x512x256          0      49494   1.65e-07  PASS
+mid_block.attentions.0.to_k__b0__a4            8x4 packed         16x256x256          0       8432   4.23e-07  PASS
+mid_block.attentions.0.to_k__b0__a8            8x8                16x256x256          0      99370   7.33e-07  PASS
+mid_block.attentions.0.to_k__b8__a4            8x4 packed         16x256x256          0       8987   4.19e-07  PASS
+mid_block.attentions.0.to_k__b8__a8            8x8                16x256x256          0      86558   3.75e-07  PASS
+mid_block.attentions.0.to_out.0__b0__a4        8x4 packed         16x256x256          0      13880   6.47e-07  PASS
+mid_block.attentions.0.to_out.0__b0__a8        8x8                16x256x256          0     145479   3.96e-07  PASS
+mid_block.attentions.0.to_out.0__b8__a4        8x4 packed         16x256x256          0       8703   3.95e-07  PASS
+mid_block.attentions.0.to_out.0__b8__a8        8x8                16x256x256          0      85189   3.90e-07  PASS
+mid_block.attentions.0.to_q__b0__a4            8x4 packed         16x256x256          0       8570   4.03e-07  PASS
+mid_block.attentions.0.to_q__b0__a8            8x8                16x256x256          0      96051   5.03e-07  PASS
+mid_block.attentions.0.to_q__b8__a4            8x4 packed         16x256x256          0       7577   4.86e-07  PASS
+mid_block.attentions.0.to_q__b8__a8            8x8                16x256x256          0      91680   4.88e-07  PASS
+mid_block.attentions.0.to_v__b0__a4            8x4 packed         16x256x256          0       8467   4.31e-07  PASS
+mid_block.attentions.0.to_v__b0__a8            8x8                16x256x256          0      98335   4.21e-07  PASS
+mid_block.attentions.0.to_v__b8__a4            8x4 packed         16x256x256          0       8374   5.30e-07  PASS
+mid_block.attentions.0.to_v__b8__a8            8x8                16x256x256          0      79680   7.07e-07  PASS
+mid_block.resnets.0.conv1__b0__a4              8x4 packed        16x2304x256          0      15424   1.38e-06  PASS
+mid_block.resnets.0.conv1__b0__a8              8x8               16x2304x256          0     186999   1.27e-06  PASS
+mid_block.resnets.0.conv1__b8__a4              8x4 packed        16x2304x256          0      14552   7.68e-07  PASS
+mid_block.resnets.0.conv1__b8__a8              8x8               16x2304x256          0     131151   1.58e-06  PASS
+mid_block.resnets.0.conv2__b0__a4              8x4 packed        16x2304x256          0      10502   1.27e-06  PASS
+mid_block.resnets.0.conv2__b0__a8              8x8               16x2304x256          0     100572   1.28e-06  PASS
+mid_block.resnets.0.conv2__b8__a4              8x4 packed        16x2304x256          0      11333   1.23e-06  PASS
+mid_block.resnets.0.conv2__b8__a8              8x8               16x2304x256          0      86576   1.43e-06  PASS
+mid_block.resnets.0.time_emb_proj__b0__a4      8x4 packed          1x512x256          0       2835   9.95e-08  PASS
+mid_block.resnets.0.time_emb_proj__b0__a8      8x8                 1x512x256          0      53727   1.10e-07  PASS
+mid_block.resnets.0.time_emb_proj__b8__a4      8x4 packed          1x512x256          0       3652   8.97e-08  PASS
+mid_block.resnets.0.time_emb_proj__b8__a8      8x8                 1x512x256          0      59910   1.15e-07  PASS
+mid_block.resnets.1.conv1__b0__a4              8x4 packed        16x2304x256          0      17134   1.04e-06  PASS
+mid_block.resnets.1.conv1__b0__a8              8x8               16x2304x256          0     169586   1.45e-06  PASS
+mid_block.resnets.1.conv1__b8__a4              8x4 packed        16x2304x256          0      13066   1.15e-06  PASS
+mid_block.resnets.1.conv1__b8__a8              8x8               16x2304x256          0     145868   1.48e-06  PASS
+mid_block.resnets.1.conv2__b0__a4              8x4 packed        16x2304x256          0       9915   1.47e-06  PASS
+mid_block.resnets.1.conv2__b0__a8              8x8               16x2304x256          0      83028   2.86e-06  PASS
+mid_block.resnets.1.conv2__b8__a4              8x4 packed        16x2304x256          0      12874   1.60e-06  PASS
+mid_block.resnets.1.conv2__b8__a8              8x8               16x2304x256          0     104944   1.00e-06  PASS
+mid_block.resnets.1.time_emb_proj__b0__a4      8x4 packed          1x512x256          0       2319   1.11e-07  PASS
+mid_block.resnets.1.time_emb_proj__b0__a8      8x8                 1x512x256          0      47802   1.27e-07  PASS
+mid_block.resnets.1.time_emb_proj__b8__a4      8x4 packed          1x512x256          0       3497   9.57e-08  PASS
+mid_block.resnets.1.time_emb_proj__b8__a8      8x8                 1x512x256          0      54038   1.16e-07  PASS
+time_embedding.linear_1__b0__a4                8x4 packed          1x128x512          0      14927   5.97e-08  PASS
+time_embedding.linear_1__b0__a8                8x8                 1x128x512          0     265394   6.78e-08  PASS
+time_embedding.linear_1__b8__a4                8x4 packed          1x128x512          0      25866   4.85e-08  PASS
+time_embedding.linear_1__b8__a8                8x8                 1x128x512          0     466271   5.98e-08  PASS
+time_embedding.linear_2__b0__a4                8x4 packed          1x512x512          0       3579   4.71e-08  PASS
+time_embedding.linear_2__b0__a8                8x8                 1x512x512          0      64578   5.39e-08  PASS
+time_embedding.linear_2__b8__a4                8x4 packed          1x512x512          0       5123   5.76e-08  PASS
+time_embedding.linear_2__b8__a8                8x8                 1x512x512          0      39028   1.02e-07  PASS
+up_blocks.0.resnets.0.conv1__b0__a4            8x4 packed        16x4608x256          0      25717   1.61e-06  PASS
+up_blocks.0.resnets.0.conv1__b0__a8            8x8               16x4608x256          0     184408   2.12e-06  PASS
+up_blocks.0.resnets.0.conv1__b8__a4            8x4 packed        16x4608x256          0      18514   1.01e-06  PASS
+up_blocks.0.resnets.0.conv1__b8__a8            8x8               16x4608x256          0     196569   3.30e-06  PASS
+up_blocks.0.resnets.0.conv2__b0__a4            8x4 packed        16x2304x256          0      12007   9.87e-07  PASS
+up_blocks.0.resnets.0.conv2__b0__a8            8x8               16x2304x256          0     109181   1.29e-06  PASS
+up_blocks.0.resnets.0.conv2__b8__a4            8x4 packed        16x2304x256          0       8158   5.16e-07  PASS
+up_blocks.0.resnets.0.conv2__b8__a8            8x8               16x2304x256          0      92788   1.44e-06  PASS
+up_blocks.0.resnets.0.conv_shortcut__b0__a4    8x4 packed         16x512x256          0       5820   1.19e-06  PASS
+up_blocks.0.resnets.0.conv_shortcut__b0__a8    8x8                16x512x256          0      67455   8.98e-07  PASS
+up_blocks.0.resnets.0.conv_shortcut__b8__a4    8x4 packed         16x512x256          0       5812   8.81e-07  PASS
+up_blocks.0.resnets.0.conv_shortcut__b8__a8    8x8                16x512x256          0      73032   6.29e-07  PASS
+up_blocks.0.resnets.0.time_emb_proj__b0__a4    8x4 packed          1x512x256          0       2452   1.67e-07  PASS
+up_blocks.0.resnets.0.time_emb_proj__b0__a8    8x8                 1x512x256          0      45271   1.40e-07  PASS
+up_blocks.0.resnets.0.time_emb_proj__b8__a4    8x4 packed          1x512x256          0       2738   8.80e-08  PASS
+up_blocks.0.resnets.0.time_emb_proj__b8__a8    8x8                 1x512x256          0      44300   1.78e-07  PASS
+up_blocks.0.resnets.1.conv1__b0__a4            8x4 packed        16x4608x256          0      28911   1.51e-06  PASS
+up_blocks.0.resnets.1.conv1__b0__a8            8x8               16x4608x256          0     285444   2.26e-06  PASS
+up_blocks.0.resnets.1.conv1__b8__a4            8x4 packed        16x4608x256          0      14564   1.54e-06  PASS
+up_blocks.0.resnets.1.conv1__b8__a8            8x8               16x4608x256          0     131505   1.51e-06  PASS
+up_blocks.0.resnets.1.conv2__b0__a4            8x4 packed        16x2304x256          0      13920   9.55e-07  PASS
+up_blocks.0.resnets.1.conv2__b0__a8            8x8               16x2304x256          0     152155   1.09e-06  PASS
+up_blocks.0.resnets.1.conv2__b8__a4            8x4 packed        16x2304x256          0       8522   4.48e-07  PASS
+up_blocks.0.resnets.1.conv2__b8__a8            8x8               16x2304x256          0     104441   1.07e-06  PASS
+up_blocks.0.resnets.1.conv_shortcut__b0__a4    8x4 packed         16x512x256          0       7000   7.80e-07  PASS
+up_blocks.0.resnets.1.conv_shortcut__b0__a8    8x8                16x512x256          0      61901   8.35e-07  PASS
+up_blocks.0.resnets.1.conv_shortcut__b8__a4    8x4 packed         16x512x256          0       5928   6.56e-07  PASS
+up_blocks.0.resnets.1.conv_shortcut__b8__a8    8x8                16x512x256          0      67070   8.53e-07  PASS
+up_blocks.0.resnets.1.time_emb_proj__b0__a4    8x4 packed          1x512x256          0       1893   9.52e-08  PASS
+up_blocks.0.resnets.1.time_emb_proj__b0__a8    8x8                 1x512x256          0      36271   1.21e-07  PASS
+up_blocks.0.resnets.1.time_emb_proj__b8__a4    8x4 packed          1x512x256          0       2985   1.06e-07  PASS
+up_blocks.0.resnets.1.time_emb_proj__b8__a8    8x8                 1x512x256          0      46193   1.28e-07  PASS
+up_blocks.0.resnets.2.conv1__b0__a4            8x4 packed        16x4608x256          0      16942   2.08e-06  PASS
+up_blocks.0.resnets.2.conv1__b0__a8            8x8               16x4608x256          0     192239   1.31e-06  PASS
+up_blocks.0.resnets.2.conv1__b8__a4            8x4 packed        16x4608x256          0      15367   2.21e-06  PASS
+up_blocks.0.resnets.2.conv1__b8__a8            8x8               16x4608x256          0     113202   2.03e-06  PASS
+up_blocks.0.resnets.2.conv2__b0__a4            8x4 packed        16x2304x256          0       9083   1.15e-06  PASS
+up_blocks.0.resnets.2.conv2__b0__a8            8x8               16x2304x256          0     106808   1.42e-06  PASS
+up_blocks.0.resnets.2.conv2__b8__a4            8x4 packed        16x2304x256          0      11885   8.46e-07  PASS
+up_blocks.0.resnets.2.conv2__b8__a8            8x8               16x2304x256          0      71775   1.31e-06  PASS
+up_blocks.0.resnets.2.conv_shortcut__b0__a4    8x4 packed         16x512x256          0       6564   9.75e-07  PASS
+up_blocks.0.resnets.2.conv_shortcut__b0__a8    8x8                16x512x256          0      68146   8.21e-07  PASS
+up_blocks.0.resnets.2.conv_shortcut__b8__a4    8x4 packed         16x512x256          0       5593   6.02e-07  PASS
+up_blocks.0.resnets.2.conv_shortcut__b8__a8    8x8                16x512x256          0      55173   7.96e-07  PASS
+up_blocks.0.resnets.2.time_emb_proj__b0__a4    8x4 packed          1x512x256          0       2212   1.79e-07  PASS
+up_blocks.0.resnets.2.time_emb_proj__b0__a8    8x8                 1x512x256          0      42348   1.25e-07  PASS
+up_blocks.0.resnets.2.time_emb_proj__b8__a4    8x4 packed          1x512x256          0       2884   1.34e-07  PASS
+up_blocks.0.resnets.2.time_emb_proj__b8__a8    8x8                 1x512x256          0      45065   1.12e-07  PASS
+up_blocks.0.upsamplers.0.conv__b0__a4          8x4 packed        64x2304x256          0      17252   1.75e-06  PASS
+up_blocks.0.upsamplers.0.conv__b0__a8          8x8               64x2304x256          0     161709   1.31e-06  PASS
+up_blocks.0.upsamplers.0.conv__b8__a4          8x4 packed        64x2304x256          0      19641   1.35e-06  PASS
+up_blocks.0.upsamplers.0.conv__b8__a8          8x8               64x2304x256          0     179502   1.64e-06  PASS
+up_blocks.1.resnets.0.conv1__b0__a4            8x4 packed        64x4608x256          0      24455   1.81e-06  PASS
+up_blocks.1.resnets.0.conv1__b0__a8            8x8               64x4608x256          0     231489   1.47e-06  PASS
+up_blocks.1.resnets.0.conv1__b8__a4            8x4 packed        64x4608x256          0      23727   1.66e-06  PASS
+up_blocks.1.resnets.0.conv1__b8__a8            8x8               64x4608x256          0     159726   2.05e-06  PASS
+up_blocks.1.resnets.0.conv2__b0__a4            8x4 packed        64x2304x256          0      14062   1.31e-06  PASS
+up_blocks.1.resnets.0.conv2__b0__a8            8x8               64x2304x256          0     145134   1.43e-06  PASS
+up_blocks.1.resnets.0.conv2__b8__a4            8x4 packed        64x2304x256          0      15977   9.63e-07  PASS
+up_blocks.1.resnets.0.conv2__b8__a8            8x8               64x2304x256          0     130139   9.73e-07  PASS
+up_blocks.1.resnets.0.conv_shortcut__b0__a4    8x4 packed         64x512x256          0       8452   6.89e-07  PASS
+up_blocks.1.resnets.0.conv_shortcut__b0__a8    8x8                64x512x256          0      88043   8.25e-07  PASS
+up_blocks.1.resnets.0.conv_shortcut__b8__a4    8x4 packed         64x512x256          0       7001   6.63e-07  PASS
+up_blocks.1.resnets.0.conv_shortcut__b8__a8    8x8                64x512x256          0      64129   6.98e-07  PASS
+up_blocks.1.resnets.0.time_emb_proj__b0__a4    8x4 packed          1x512x256          0       2298   1.24e-07  PASS
+up_blocks.1.resnets.0.time_emb_proj__b0__a8    8x8                 1x512x256          0      42550   6.98e-08  PASS
+up_blocks.1.resnets.0.time_emb_proj__b8__a4    8x4 packed          1x512x256          0       2750   1.01e-07  PASS
+up_blocks.1.resnets.0.time_emb_proj__b8__a8    8x8                 1x512x256          0      47147   1.52e-07  PASS
+up_blocks.1.resnets.1.conv1__b0__a4            8x4 packed        64x4608x256          0      25527   1.45e-06  PASS
+up_blocks.1.resnets.1.conv1__b0__a8            8x8               64x4608x256          0     317396   2.06e-06  PASS
+up_blocks.1.resnets.1.conv1__b8__a4            8x4 packed        64x4608x256          0      27417   1.50e-06  PASS
+up_blocks.1.resnets.1.conv1__b8__a8            8x8               64x4608x256          0     155851   1.16e-06  PASS
+up_blocks.1.resnets.1.conv2__b0__a4            8x4 packed        64x2304x256          0      14837   1.48e-06  PASS
+up_blocks.1.resnets.1.conv2__b0__a8            8x8               64x2304x256          0     118131   1.88e-06  PASS
+up_blocks.1.resnets.1.conv2__b8__a4            8x4 packed        64x2304x256          0      13987   1.18e-06  PASS
+up_blocks.1.resnets.1.conv2__b8__a8            8x8               64x2304x256          0     115098   1.17e-06  PASS
+up_blocks.1.resnets.1.conv_shortcut__b0__a4    8x4 packed         64x512x256          0       7986   7.34e-07  PASS
+up_blocks.1.resnets.1.conv_shortcut__b0__a8    8x8                64x512x256          0      76590   8.45e-07  PASS
+up_blocks.1.resnets.1.conv_shortcut__b8__a4    8x4 packed         64x512x256          0       6374   7.99e-07  PASS
+up_blocks.1.resnets.1.conv_shortcut__b8__a8    8x8                64x512x256          0      84152   5.76e-07  PASS
+up_blocks.1.resnets.1.time_emb_proj__b0__a4    8x4 packed          1x512x256          0       2309   1.16e-07  PASS
+up_blocks.1.resnets.1.time_emb_proj__b0__a8    8x8                 1x512x256          0      43481   8.52e-08  PASS
+up_blocks.1.resnets.1.time_emb_proj__b8__a4    8x4 packed          1x512x256          0       3146   1.02e-07  PASS
+up_blocks.1.resnets.1.time_emb_proj__b8__a8    8x8                 1x512x256          0      49343   1.08e-07  PASS
+up_blocks.1.resnets.2.conv1__b0__a4            8x4 packed        64x4608x256          0      21104   1.92e-06  PASS
+up_blocks.1.resnets.2.conv1__b0__a8            8x8               64x4608x256          0     222369   2.95e-06  PASS
+up_blocks.1.resnets.2.conv1__b8__a4            8x4 packed        64x4608x256          0      20827   1.33e-06  PASS
+up_blocks.1.resnets.2.conv1__b8__a8            8x8               64x4608x256          0     137836   1.37e-06  PASS
+up_blocks.1.resnets.2.conv2__b0__a4            8x4 packed        64x2304x256          0      29919   1.14e-06  PASS
+up_blocks.1.resnets.2.conv2__b0__a8            8x8               64x2304x256          0     179615   1.05e-06  PASS
+up_blocks.1.resnets.2.conv2__b8__a4            8x4 packed        64x2304x256          0      10823   1.03e-06  PASS
+up_blocks.1.resnets.2.conv2__b8__a8            8x8               64x2304x256          0      77230   1.49e-06  PASS
+up_blocks.1.resnets.2.conv_shortcut__b0__a4    8x4 packed         64x512x256          0       5172   8.46e-07  PASS
+up_blocks.1.resnets.2.conv_shortcut__b0__a8    8x8                64x512x256          0      58805   1.42e-06  PASS
+up_blocks.1.resnets.2.conv_shortcut__b8__a4    8x4 packed         64x512x256          0       5903   5.69e-07  PASS
+up_blocks.1.resnets.2.conv_shortcut__b8__a8    8x8                64x512x256          0      71366   7.12e-07  PASS
+up_blocks.1.resnets.2.time_emb_proj__b0__a4    8x4 packed          1x512x256          0       1980   1.56e-07  PASS
+up_blocks.1.resnets.2.time_emb_proj__b0__a8    8x8                 1x512x256          0      38163   9.95e-08  PASS
+up_blocks.1.resnets.2.time_emb_proj__b8__a4    8x4 packed          1x512x256          0       2954   7.33e-08  PASS
+up_blocks.1.resnets.2.time_emb_proj__b8__a8    8x8                 1x512x256          0      48603   1.09e-07  PASS
+up_blocks.1.upsamplers.0.conv__b0__a4          8x4 packed       256x2304x256          0      17857   1.70e-06  PASS
+up_blocks.1.upsamplers.0.conv__b0__a8          8x8              256x2304x256          0     203535   1.70e-06  PASS
+up_blocks.1.upsamplers.0.conv__b8__a4          8x4 packed       256x2304x256          0      22797   1.41e-06  PASS
+up_blocks.1.upsamplers.0.conv__b8__a8          8x8              256x2304x256          0     304163   9.24e-07  PASS
+up_blocks.2.attentions.0.to_k__b0__a4          8x4 packed        256x256x256          0       6029   4.71e-07  PASS
+up_blocks.2.attentions.0.to_k__b0__a8          8x8               256x256x256          0      73353   6.94e-07  PASS
+up_blocks.2.attentions.0.to_k__b8__a4          8x4 packed        256x256x256          0      12351   6.45e-07  PASS
+up_blocks.2.attentions.0.to_k__b8__a8          8x8               256x256x256          0     108126   4.45e-07  PASS
+up_blocks.2.attentions.0.to_out.0__b0__a4      8x4 packed        256x256x256          0      14467   3.66e-07  PASS
+up_blocks.2.attentions.0.to_out.0__b0__a8      8x8               256x256x256          0     185881   6.36e-07  PASS
+up_blocks.2.attentions.0.to_out.0__b8__a4      8x4 packed        256x256x256          0      15226   4.89e-07  PASS
+up_blocks.2.attentions.0.to_out.0__b8__a8      8x8               256x256x256          0     162149   5.01e-07  PASS
+up_blocks.2.attentions.0.to_q__b0__a4          8x4 packed        256x256x256          0       7790   4.08e-07  PASS
+up_blocks.2.attentions.0.to_q__b0__a8          8x8               256x256x256          0      94906   4.32e-07  PASS
+up_blocks.2.attentions.0.to_q__b8__a4          8x4 packed        256x256x256          0      10601   4.70e-07  PASS
+up_blocks.2.attentions.0.to_q__b8__a8          8x8               256x256x256          0     105535   2.87e-07  PASS
+up_blocks.2.attentions.0.to_v__b0__a4          8x4 packed        256x256x256          0      10591   5.32e-07  PASS
+up_blocks.2.attentions.0.to_v__b0__a8          8x8               256x256x256          0     109476   5.80e-07  PASS
+up_blocks.2.attentions.0.to_v__b8__a4          8x4 packed        256x256x256          0      17294   5.24e-07  PASS
+up_blocks.2.attentions.0.to_v__b8__a8          8x8               256x256x256          0     148522   5.71e-07  PASS
+up_blocks.2.attentions.1.to_k__b0__a4          8x4 packed        256x256x256          0       6767   5.39e-07  PASS
+up_blocks.2.attentions.1.to_k__b0__a8          8x8               256x256x256          0      47758   6.68e-07  PASS
+up_blocks.2.attentions.1.to_k__b8__a4          8x4 packed        256x256x256          0      12052   4.44e-07  PASS
+up_blocks.2.attentions.1.to_k__b8__a8          8x8               256x256x256          0     120540   3.50e-07  PASS
+up_blocks.2.attentions.1.to_out.0__b0__a4      8x4 packed        256x256x256          0      17652   5.30e-07  PASS
+up_blocks.2.attentions.1.to_out.0__b0__a8      8x8               256x256x256          0     249684   5.16e-07  PASS
+up_blocks.2.attentions.1.to_out.0__b8__a4      8x4 packed        256x256x256          0      11797   5.04e-07  PASS
+up_blocks.2.attentions.1.to_out.0__b8__a8      8x8               256x256x256          0     131230   5.14e-07  PASS
+up_blocks.2.attentions.1.to_q__b0__a4          8x4 packed        256x256x256          0       9048   5.42e-07  PASS
+up_blocks.2.attentions.1.to_q__b0__a8          8x8               256x256x256          0      76258   4.26e-07  PASS
+up_blocks.2.attentions.1.to_q__b8__a4          8x4 packed        256x256x256          0      13370   5.70e-07  PASS
+up_blocks.2.attentions.1.to_q__b8__a8          8x8               256x256x256          0     128806   3.89e-07  PASS
+up_blocks.2.attentions.1.to_v__b0__a4          8x4 packed        256x256x256          0      10197   5.33e-07  PASS
+up_blocks.2.attentions.1.to_v__b0__a8          8x8               256x256x256          0      96561   5.57e-07  PASS
+up_blocks.2.attentions.1.to_v__b8__a4          8x4 packed        256x256x256          0      15370   6.36e-07  PASS
+up_blocks.2.attentions.1.to_v__b8__a8          8x8               256x256x256          0     126858   6.71e-07  PASS
+up_blocks.2.attentions.2.to_k__b0__a4          8x4 packed        256x256x256          0       4516   4.72e-07  PASS
+up_blocks.2.attentions.2.to_k__b0__a8          8x8               256x256x256          0      24710   4.80e-07  PASS
+up_blocks.2.attentions.2.to_k__b8__a4          8x4 packed        256x256x256          0       7712   4.00e-07  PASS
+up_blocks.2.attentions.2.to_k__b8__a8          8x8               256x256x256          0      61723   5.86e-07  PASS
+up_blocks.2.attentions.2.to_out.0__b0__a4      8x4 packed        256x256x256          0      17792   9.41e-07  PASS
+up_blocks.2.attentions.2.to_out.0__b0__a8      8x8               256x256x256          0     213358   1.24e-06  PASS
+up_blocks.2.attentions.2.to_out.0__b8__a4      8x4 packed        256x256x256          0      16552   6.38e-07  PASS
+up_blocks.2.attentions.2.to_out.0__b8__a8      8x8               256x256x256          0     142031   6.06e-07  PASS
+up_blocks.2.attentions.2.to_q__b0__a4          8x4 packed        256x256x256          0       5655   6.21e-07  PASS
+up_blocks.2.attentions.2.to_q__b0__a8          8x8               256x256x256          0      35594   4.19e-07  PASS
+up_blocks.2.attentions.2.to_q__b8__a4          8x4 packed        256x256x256          0       9975   5.10e-07  PASS
+up_blocks.2.attentions.2.to_q__b8__a8          8x8               256x256x256          0      70446   3.91e-07  PASS
+up_blocks.2.attentions.2.to_v__b0__a4          8x4 packed        256x256x256          0       8947   4.00e-07  PASS
+up_blocks.2.attentions.2.to_v__b0__a8          8x8               256x256x256          0      57056   5.68e-07  PASS
+up_blocks.2.attentions.2.to_v__b8__a4          8x4 packed        256x256x256          0      12110   5.16e-07  PASS
+up_blocks.2.attentions.2.to_v__b8__a8          8x8               256x256x256          0      74809   5.40e-07  PASS
+up_blocks.2.resnets.0.conv1__b0__a4            8x4 packed       256x4608x256          0      24707   2.39e-06  PASS
+up_blocks.2.resnets.0.conv1__b0__a8            8x8              256x4608x256          0     203367   2.87e-06  PASS
+up_blocks.2.resnets.0.conv1__b8__a4            8x4 packed       256x4608x256          0      22351   2.48e-06  PASS
+up_blocks.2.resnets.0.conv1__b8__a8            8x8              256x4608x256          0     120533   2.56e-06  PASS
+up_blocks.2.resnets.0.conv2__b0__a4            8x4 packed       256x2304x256          0      22932   1.64e-06  PASS
+up_blocks.2.resnets.0.conv2__b0__a8            8x8              256x2304x256          0     214801   1.58e-06  PASS
+up_blocks.2.resnets.0.conv2__b8__a4            8x4 packed       256x2304x256          0      17422   1.53e-06  PASS
+up_blocks.2.resnets.0.conv2__b8__a8            8x8              256x2304x256          0     189224   9.90e-07  PASS
+up_blocks.2.resnets.0.conv_shortcut__b0__a4    8x4 packed        256x512x256          0       7861   6.87e-07  PASS
+up_blocks.2.resnets.0.conv_shortcut__b0__a8    8x8               256x512x256          0      64210   6.57e-07  PASS
+up_blocks.2.resnets.0.conv_shortcut__b8__a4    8x4 packed        256x512x256          0       7152   6.92e-07  PASS
+up_blocks.2.resnets.0.conv_shortcut__b8__a8    8x8               256x512x256          0      63993   8.48e-07  PASS
+up_blocks.2.resnets.0.time_emb_proj__b0__a4    8x4 packed          1x512x256          0       2870   8.28e-08  PASS
+up_blocks.2.resnets.0.time_emb_proj__b0__a8    8x8                 1x512x256          0      55764   9.53e-08  PASS
+up_blocks.2.resnets.0.time_emb_proj__b8__a4    8x4 packed          1x512x256          0       3580   1.25e-07  PASS
+up_blocks.2.resnets.0.time_emb_proj__b8__a8    8x8                 1x512x256          0      56993   9.14e-08  PASS
+up_blocks.2.resnets.1.conv1__b0__a4            8x4 packed       256x4608x256          0      26745   2.71e-06  PASS
+up_blocks.2.resnets.1.conv1__b0__a8            8x8              256x4608x256          0     248708   2.71e-06  PASS
+up_blocks.2.resnets.1.conv1__b8__a4            8x4 packed       256x4608x256          0      20160   2.46e-06  PASS
+up_blocks.2.resnets.1.conv1__b8__a8            8x8              256x4608x256          0     157265   1.99e-06  PASS
+up_blocks.2.resnets.1.conv2__b0__a4            8x4 packed       256x2304x256          0      18126   1.43e-06  PASS
+up_blocks.2.resnets.1.conv2__b0__a8            8x8              256x2304x256          0      98736   2.06e-06  PASS
+up_blocks.2.resnets.1.conv2__b8__a4            8x4 packed       256x2304x256          0      13307   1.37e-06  PASS
+up_blocks.2.resnets.1.conv2__b8__a8            8x8              256x2304x256          0     116089   1.62e-06  PASS
+up_blocks.2.resnets.1.conv_shortcut__b0__a4    8x4 packed        256x512x256          0      10391   6.71e-07  PASS
+up_blocks.2.resnets.1.conv_shortcut__b0__a8    8x8               256x512x256          0     148040   5.78e-07  PASS
+up_blocks.2.resnets.1.conv_shortcut__b8__a4    8x4 packed        256x512x256          0       7892   6.07e-07  PASS
+up_blocks.2.resnets.1.conv_shortcut__b8__a8    8x8               256x512x256          0      85754   6.87e-07  PASS
+up_blocks.2.resnets.1.time_emb_proj__b0__a4    8x4 packed          1x512x256          0       3127   9.78e-08  PASS
+up_blocks.2.resnets.1.time_emb_proj__b0__a8    8x8                 1x512x256          0      62037   4.74e-08  PASS
+up_blocks.2.resnets.1.time_emb_proj__b8__a4    8x4 packed          1x512x256          0       3026   7.66e-08  PASS
+up_blocks.2.resnets.1.time_emb_proj__b8__a8    8x8                 1x512x256          0      52181   7.00e-08  PASS
+up_blocks.2.resnets.2.conv1__b0__a4            8x4 packed       256x3456x256          0      16767   2.01e-06  PASS
+up_blocks.2.resnets.2.conv1__b0__a8            8x8              256x3456x256          0     122182   2.45e-06  PASS
+up_blocks.2.resnets.2.conv1__b8__a4            8x4 packed       256x3456x256          0      23347   1.52e-06  PASS
+up_blocks.2.resnets.2.conv1__b8__a8            8x8              256x3456x256          0     216378   1.60e-06  PASS
+up_blocks.2.resnets.2.conv2__b0__a4            8x4 packed       256x2304x256          0      14879   1.38e-06  PASS
+up_blocks.2.resnets.2.conv2__b0__a8            8x8              256x2304x256          0     114461   1.70e-06  PASS
+up_blocks.2.resnets.2.conv2__b8__a4            8x4 packed       256x2304x256          0      13547   1.53e-06  PASS
+up_blocks.2.resnets.2.conv2__b8__a8            8x8              256x2304x256          0     111552   2.14e-06  PASS
+up_blocks.2.resnets.2.conv_shortcut__b0__a4    8x4 packed        256x384x256          0       7573   8.32e-07  PASS
+up_blocks.2.resnets.2.conv_shortcut__b0__a8    8x8               256x384x256          0      96756   5.49e-07  PASS
+up_blocks.2.resnets.2.conv_shortcut__b8__a4    8x4 packed        256x384x256          0       6809   4.56e-07  PASS
+up_blocks.2.resnets.2.conv_shortcut__b8__a8    8x8               256x384x256          0      76250   6.07e-07  PASS
+up_blocks.2.resnets.2.time_emb_proj__b0__a4    8x4 packed          1x512x256          0       2959   1.07e-07  PASS
+up_blocks.2.resnets.2.time_emb_proj__b0__a8    8x8                 1x512x256          0      58586   4.15e-08  PASS
+up_blocks.2.resnets.2.time_emb_proj__b8__a4    8x4 packed          1x512x256          0       3107   9.19e-08  PASS
+up_blocks.2.resnets.2.time_emb_proj__b8__a8    8x8                 1x512x256          0      53307   2.04e-07  PASS
+up_blocks.2.upsamplers.0.conv__b0__a4          8x4 packed      1024x2304x256          0      18690   1.41e-06  PASS
+up_blocks.2.upsamplers.0.conv__b0__a8          8x8             1024x2304x256          0     157623   1.56e-06  PASS
+up_blocks.2.upsamplers.0.conv__b8__a4          8x4 packed      1024x2304x256          0      18270   9.29e-07  PASS
+up_blocks.2.upsamplers.0.conv__b8__a8          8x8             1024x2304x256          0     166009   1.40e-06  PASS
+up_blocks.3.resnets.0.conv1__b0__a4            8x4 packed      1024x3456x128          0      15457   2.20e-06  PASS
+up_blocks.3.resnets.0.conv1__b0__a8            8x8             1024x3456x128          0     132213   2.48e-06  PASS
+up_blocks.3.resnets.0.conv1__b8__a4            8x4 packed      1024x3456x128          0      28476   1.45e-06  PASS
+up_blocks.3.resnets.0.conv1__b8__a8            8x8             1024x3456x128          0     168783   1.87e-06  PASS
+up_blocks.3.resnets.0.conv2__b0__a4            8x4 packed      1024x1152x128          0      17362   1.06e-06  PASS
+up_blocks.3.resnets.0.conv2__b0__a8            8x8             1024x1152x128          0     148447   1.15e-06  PASS
+up_blocks.3.resnets.0.conv2__b8__a4            8x4 packed      1024x1152x128          0      14297   1.01e-06  PASS
+up_blocks.3.resnets.0.conv2__b8__a8            8x8             1024x1152x128          0     154307   8.79e-07  PASS
+up_blocks.3.resnets.0.conv_shortcut__b0__a4    8x4 packed       1024x384x128          0       6171   4.56e-07  PASS
+up_blocks.3.resnets.0.conv_shortcut__b0__a8    8x8              1024x384x128          0      63350   7.28e-07  PASS
+up_blocks.3.resnets.0.conv_shortcut__b8__a4    8x4 packed       1024x384x128          0       7047   6.00e-07  PASS
+up_blocks.3.resnets.0.conv_shortcut__b8__a8    8x8              1024x384x128          0      85245   6.86e-07  PASS
+up_blocks.3.resnets.0.time_emb_proj__b0__a4    8x4 packed          1x512x128          0       2445   1.22e-07  PASS
+up_blocks.3.resnets.0.time_emb_proj__b0__a8    8x8                 1x512x128          0      50401   1.26e-07  PASS
+up_blocks.3.resnets.0.time_emb_proj__b8__a4    8x4 packed          1x512x128          0       3770   9.33e-08  PASS
+up_blocks.3.resnets.0.time_emb_proj__b8__a8    8x8                 1x512x128          0      62645   1.15e-07  PASS
+up_blocks.3.resnets.1.conv1__b0__a4            8x4 packed      1024x2304x128          0      14225   1.45e-06  PASS
+up_blocks.3.resnets.1.conv1__b0__a8            8x8             1024x2304x128          0     136223   1.32e-06  PASS
+up_blocks.3.resnets.1.conv1__b8__a4            8x4 packed      1024x2304x128          0      14577   1.03e-06  PASS
+up_blocks.3.resnets.1.conv1__b8__a8            8x8             1024x2304x128          0      95225   1.38e-06  PASS
+up_blocks.3.resnets.1.conv2__b0__a4            8x4 packed      1024x1152x128          0      17084   1.24e-06  PASS
+up_blocks.3.resnets.1.conv2__b0__a8            8x8             1024x1152x128          0     182597   1.47e-06  PASS
+up_blocks.3.resnets.1.conv2__b8__a4            8x4 packed      1024x1152x128          0      17381   7.56e-07  PASS
+up_blocks.3.resnets.1.conv2__b8__a8            8x8             1024x1152x128          0     106685   9.48e-07  PASS
+up_blocks.3.resnets.1.conv_shortcut__b0__a4    8x4 packed       1024x256x128          0      12751   5.88e-07  PASS
+up_blocks.3.resnets.1.conv_shortcut__b0__a8    8x8              1024x256x128          0     154044   5.68e-07  PASS
+up_blocks.3.resnets.1.conv_shortcut__b8__a4    8x4 packed       1024x256x128          0       8072   6.03e-07  PASS
+up_blocks.3.resnets.1.conv_shortcut__b8__a8    8x8              1024x256x128          0      80478   6.58e-07  PASS
+up_blocks.3.resnets.1.time_emb_proj__b0__a4    8x4 packed          1x512x128          0       2206   8.28e-08  PASS
+up_blocks.3.resnets.1.time_emb_proj__b0__a8    8x8                 1x512x128          0      47230   1.02e-07  PASS
+up_blocks.3.resnets.1.time_emb_proj__b8__a4    8x4 packed          1x512x128          0       3486   1.14e-07  PASS
+up_blocks.3.resnets.1.time_emb_proj__b8__a8    8x8                 1x512x128          0      62603   8.62e-08  PASS
+up_blocks.3.resnets.2.conv1__b0__a4            8x4 packed      1024x2304x128          0      25745   1.30e-06  PASS
+up_blocks.3.resnets.2.conv1__b0__a8            8x8             1024x2304x128          0     219402   1.64e-06  PASS
+up_blocks.3.resnets.2.conv1__b8__a4            8x4 packed      1024x2304x128          0      22367   1.47e-06  PASS
+up_blocks.3.resnets.2.conv1__b8__a8            8x8             1024x2304x128          0     172637   1.33e-06  PASS
+up_blocks.3.resnets.2.conv2__b0__a4            8x4 packed      1024x1152x128          0      37688   9.60e-07  PASS
+up_blocks.3.resnets.2.conv2__b0__a8            8x8             1024x1152x128          0     395573   1.57e-06  PASS
+up_blocks.3.resnets.2.conv2__b8__a4            8x4 packed      1024x1152x128          0      23256   6.40e-07  PASS
+up_blocks.3.resnets.2.conv2__b8__a8            8x8             1024x1152x128          0     152104   7.33e-07  PASS
+up_blocks.3.resnets.2.conv_shortcut__b0__a4    8x4 packed       1024x256x128          0      15822   8.42e-07  PASS
+up_blocks.3.resnets.2.conv_shortcut__b0__a8    8x8              1024x256x128          0     178710   6.27e-07  PASS
+up_blocks.3.resnets.2.conv_shortcut__b8__a4    8x4 packed       1024x256x128          0      10653   7.54e-07  PASS
+up_blocks.3.resnets.2.conv_shortcut__b8__a8    8x8              1024x256x128          0      94701   7.00e-07  PASS
+up_blocks.3.resnets.2.time_emb_proj__b0__a4    8x4 packed          1x512x128          0       2612   1.15e-07  PASS
+up_blocks.3.resnets.2.time_emb_proj__b0__a8    8x8                 1x512x128          0      52329   6.50e-08  PASS
+up_blocks.3.resnets.2.time_emb_proj__b8__a4    8x4 packed          1x512x128          0       3362   1.14e-07  PASS
+up_blocks.3.resnets.2.time_emb_proj__b8__a8    8x8                 1x512x128          0      59905   1.21e-07  PASS
+
+Part 2: mode driven by the bit table ../results_a100/schedule_layer_timestep_K3.json
+layer                              bucket table bits kernel mode  mismatches vs PyTorch  result
+conv_in                                 0          8 0 (8x8)               0   2.38e-07  PASS
+conv_in                                 8          8 0 (8x8)               0   2.40e-07  PASS
+conv_out                                0          8 0 (8x8)               0   9.16e-07  PASS
+conv_out                                8          8 0 (8x8)               0   8.72e-07  PASS
+down_blocks.0.downsamplers.0.conv       0          8 0 (8x8)               0   6.99e-07  PASS
+down_blocks.0.downsamplers.0.conv       8          8 0 (8x8)               0   9.93e-07  PASS
+down_blocks.0.resnets.0.conv1           0          8 0 (8x8)               0   7.09e-07  PASS
+down_blocks.0.resnets.0.conv1           8          4 1 (8x4)               0   9.47e-07  PASS
+down_blocks.0.resnets.0.conv2           0          8 0 (8x8)               0   1.21e-06  PASS
+down_blocks.0.resnets.0.conv2           8          8 0 (8x8)               0   1.40e-06  PASS
+down_blocks.0.resnets.0.time_emb_proj      0          8 0 (8x8)               0   8.22e-08  PASS
+down_blocks.0.resnets.0.time_emb_proj      8          8 0 (8x8)               0   8.45e-08  PASS
+down_blocks.0.resnets.1.conv1           0          8 0 (8x8)               0   1.22e-06  PASS
+down_blocks.0.resnets.1.conv1           8          4 1 (8x4)               0   1.46e-06  PASS
+down_blocks.0.resnets.1.conv2           0          8 0 (8x8)               0   1.46e-06  PASS
+down_blocks.0.resnets.1.conv2           8          4 1 (8x4)               0   1.02e-06  PASS
+down_blocks.0.resnets.1.time_emb_proj      0          8 0 (8x8)               0   3.92e-08  PASS
+down_blocks.0.resnets.1.time_emb_proj      8          8 0 (8x8)               0   9.56e-08  PASS
+down_blocks.1.attentions.0.to_k         0          8 0 (8x8)               0   4.95e-07  PASS
+down_blocks.1.attentions.0.to_k         8          8 0 (8x8)               0   8.07e-07  PASS
+down_blocks.1.attentions.0.to_out.0      0          8 0 (8x8)               0   9.37e-07  PASS
+down_blocks.1.attentions.0.to_out.0      8          8 0 (8x8)               0   6.34e-07  PASS
+down_blocks.1.attentions.0.to_q         0          8 0 (8x8)               0   8.17e-07  PASS
+down_blocks.1.attentions.0.to_q         8          8 0 (8x8)               0   4.47e-07  PASS
+down_blocks.1.attentions.0.to_v         0          8 0 (8x8)               0   5.92e-07  PASS
+down_blocks.1.attentions.0.to_v         8          8 0 (8x8)               0   5.77e-07  PASS
+down_blocks.1.attentions.1.to_k         0          8 0 (8x8)               0   5.84e-07  PASS
+down_blocks.1.attentions.1.to_k         8          8 0 (8x8)               0   4.19e-07  PASS
+down_blocks.1.attentions.1.to_out.0      0          8 0 (8x8)               0   6.29e-07  PASS
+down_blocks.1.attentions.1.to_out.0      8          8 0 (8x8)               0   7.39e-07  PASS
+down_blocks.1.attentions.1.to_q         0          8 0 (8x8)               0   4.58e-07  PASS
+down_blocks.1.attentions.1.to_q         8          8 0 (8x8)               0   4.70e-07  PASS
+down_blocks.1.attentions.1.to_v         0          8 0 (8x8)               0   6.11e-07  PASS
+down_blocks.1.attentions.1.to_v         8          8 0 (8x8)               0   6.33e-07  PASS
+down_blocks.1.downsamplers.0.conv       0          8 0 (8x8)               0   2.16e-06  PASS
+down_blocks.1.downsamplers.0.conv       8          8 0 (8x8)               0   1.14e-06  PASS
+down_blocks.1.resnets.0.conv1           0          8 0 (8x8)               0   1.27e-06  PASS
+down_blocks.1.resnets.0.conv1           8          8 0 (8x8)               0   1.08e-06  PASS
+down_blocks.1.resnets.0.conv2           0          8 0 (8x8)               0   2.02e-06  PASS
+down_blocks.1.resnets.0.conv2           8          4 1 (8x4)               0   2.13e-06  PASS
+down_blocks.1.resnets.0.conv_shortcut      0          8 0 (8x8)               0   3.54e-07  PASS
+down_blocks.1.resnets.0.conv_shortcut      8          8 0 (8x8)               0   3.49e-07  PASS
+down_blocks.1.resnets.0.time_emb_proj      0          8 0 (8x8)               0   6.20e-08  PASS
+down_blocks.1.resnets.0.time_emb_proj      8          8 0 (8x8)               0   5.44e-08  PASS
+down_blocks.1.resnets.1.conv1           0          8 0 (8x8)               0   1.74e-06  PASS
+down_blocks.1.resnets.1.conv1           8          8 0 (8x8)               0   1.44e-06  PASS
+down_blocks.1.resnets.1.conv2           0          8 0 (8x8)               0   1.91e-06  PASS
+down_blocks.1.resnets.1.conv2           8          8 0 (8x8)               0   1.68e-06  PASS
+down_blocks.1.resnets.1.time_emb_proj      0          8 0 (8x8)               0   3.03e-08  PASS
+down_blocks.1.resnets.1.time_emb_proj      8          8 0 (8x8)               0   7.99e-08  PASS
+down_blocks.2.downsamplers.0.conv       0          8 0 (8x8)               0   1.37e-06  PASS
+down_blocks.2.downsamplers.0.conv       8          8 0 (8x8)               0   1.35e-06  PASS
+down_blocks.2.resnets.0.conv1           0          8 0 (8x8)               0   1.15e-06  PASS
+down_blocks.2.resnets.0.conv1           8          8 0 (8x8)               0   1.68e-06  PASS
+down_blocks.2.resnets.0.conv2           0          8 0 (8x8)               0   1.57e-06  PASS
+down_blocks.2.resnets.0.conv2           8          8 0 (8x8)               0   1.35e-06  PASS
+down_blocks.2.resnets.0.time_emb_proj      0          8 0 (8x8)               0   1.07e-07  PASS
+down_blocks.2.resnets.0.time_emb_proj      8          8 0 (8x8)               0   1.70e-07  PASS
+down_blocks.2.resnets.1.conv1           0          8 0 (8x8)               0   1.59e-06  PASS
+down_blocks.2.resnets.1.conv1           8          8 0 (8x8)               0   1.87e-06  PASS
+down_blocks.2.resnets.1.conv2           0          8 0 (8x8)               0   1.56e-06  PASS
+down_blocks.2.resnets.1.conv2           8          8 0 (8x8)               0   1.07e-06  PASS
+down_blocks.2.resnets.1.time_emb_proj      0          8 0 (8x8)               0   5.87e-08  PASS
+down_blocks.2.resnets.1.time_emb_proj      8          8 0 (8x8)               0   1.15e-07  PASS
+down_blocks.3.resnets.0.conv1           0          8 0 (8x8)               0   1.30e-06  PASS
+down_blocks.3.resnets.0.conv1           8          8 0 (8x8)               0   1.41e-06  PASS
+down_blocks.3.resnets.0.conv2           0          8 0 (8x8)               0   9.87e-07  PASS
+down_blocks.3.resnets.0.conv2           8          8 0 (8x8)               0   1.68e-06  PASS
+down_blocks.3.resnets.0.time_emb_proj      0          8 0 (8x8)               0   1.07e-07  PASS
+down_blocks.3.resnets.0.time_emb_proj      8          8 0 (8x8)               0   1.64e-07  PASS
+down_blocks.3.resnets.1.conv1           0          8 0 (8x8)               0   1.27e-06  PASS
+down_blocks.3.resnets.1.conv1           8          8 0 (8x8)               0   1.60e-06  PASS
+down_blocks.3.resnets.1.conv2           0          8 0 (8x8)               0   1.64e-06  PASS
+down_blocks.3.resnets.1.conv2           8          8 0 (8x8)               0   1.43e-06  PASS
+down_blocks.3.resnets.1.time_emb_proj      0          8 0 (8x8)               0   1.15e-07  PASS
+down_blocks.3.resnets.1.time_emb_proj      8          8 0 (8x8)               0   1.65e-07  PASS
+mid_block.attentions.0.to_k             0          8 0 (8x8)               0   7.33e-07  PASS
+mid_block.attentions.0.to_k             8          8 0 (8x8)               0   3.75e-07  PASS
+mid_block.attentions.0.to_out.0         0          8 0 (8x8)               0   3.96e-07  PASS
+mid_block.attentions.0.to_out.0         8          8 0 (8x8)               0   3.90e-07  PASS
+mid_block.attentions.0.to_q             0          8 0 (8x8)               0   5.03e-07  PASS
+mid_block.attentions.0.to_q             8          8 0 (8x8)               0   4.88e-07  PASS
+mid_block.attentions.0.to_v             0          8 0 (8x8)               0   4.21e-07  PASS
+mid_block.attentions.0.to_v             8          8 0 (8x8)               0   7.07e-07  PASS
+mid_block.resnets.0.conv1               0          8 0 (8x8)               0   1.27e-06  PASS
+mid_block.resnets.0.conv1               8          8 0 (8x8)               0   1.58e-06  PASS
+mid_block.resnets.0.conv2               0          8 0 (8x8)               0   1.28e-06  PASS
+mid_block.resnets.0.conv2               8          8 0 (8x8)               0   1.43e-06  PASS
+mid_block.resnets.0.time_emb_proj       0          8 0 (8x8)               0   1.10e-07  PASS
+mid_block.resnets.0.time_emb_proj       8          8 0 (8x8)               0   1.15e-07  PASS
+mid_block.resnets.1.conv1               0          8 0 (8x8)               0   1.45e-06  PASS
+mid_block.resnets.1.conv1               8          8 0 (8x8)               0   1.48e-06  PASS
+mid_block.resnets.1.conv2               0          8 0 (8x8)               0   2.86e-06  PASS
+mid_block.resnets.1.conv2               8          8 0 (8x8)               0   1.00e-06  PASS
+mid_block.resnets.1.time_emb_proj       0          8 0 (8x8)               0   1.27e-07  PASS
+mid_block.resnets.1.time_emb_proj       8          8 0 (8x8)               0   1.16e-07  PASS
+time_embedding.linear_1                 0          8 0 (8x8)               0   6.78e-08  PASS
+time_embedding.linear_1                 8          8 0 (8x8)               0   5.98e-08  PASS
+time_embedding.linear_2                 0          8 0 (8x8)               0   5.39e-08  PASS
+time_embedding.linear_2                 8          8 0 (8x8)               0   1.02e-07  PASS
+up_blocks.0.resnets.0.conv1             0          8 0 (8x8)               0   2.12e-06  PASS
+up_blocks.0.resnets.0.conv1             8          8 0 (8x8)               0   3.30e-06  PASS
+up_blocks.0.resnets.0.conv2             0          8 0 (8x8)               0   1.29e-06  PASS
+up_blocks.0.resnets.0.conv2             8          8 0 (8x8)               0   1.44e-06  PASS
+up_blocks.0.resnets.0.conv_shortcut      0          8 0 (8x8)               0   8.98e-07  PASS
+up_blocks.0.resnets.0.conv_shortcut      8          8 0 (8x8)               0   6.29e-07  PASS
+up_blocks.0.resnets.0.time_emb_proj      0          8 0 (8x8)               0   1.40e-07  PASS
+up_blocks.0.resnets.0.time_emb_proj      8          8 0 (8x8)               0   1.78e-07  PASS
+up_blocks.0.resnets.1.conv1             0          8 0 (8x8)               0   2.26e-06  PASS
+up_blocks.0.resnets.1.conv1             8          8 0 (8x8)               0   1.51e-06  PASS
+up_blocks.0.resnets.1.conv2             0          8 0 (8x8)               0   1.09e-06  PASS
+up_blocks.0.resnets.1.conv2             8          8 0 (8x8)               0   1.07e-06  PASS
+up_blocks.0.resnets.1.conv_shortcut      0          8 0 (8x8)               0   8.35e-07  PASS
+up_blocks.0.resnets.1.conv_shortcut      8          8 0 (8x8)               0   8.53e-07  PASS
+up_blocks.0.resnets.1.time_emb_proj      0          8 0 (8x8)               0   1.21e-07  PASS
+up_blocks.0.resnets.1.time_emb_proj      8          8 0 (8x8)               0   1.28e-07  PASS
+up_blocks.0.resnets.2.conv1             0          8 0 (8x8)               0   1.31e-06  PASS
+up_blocks.0.resnets.2.conv1             8          8 0 (8x8)               0   2.03e-06  PASS
+up_blocks.0.resnets.2.conv2             0          8 0 (8x8)               0   1.42e-06  PASS
+up_blocks.0.resnets.2.conv2             8          8 0 (8x8)               0   1.31e-06  PASS
+up_blocks.0.resnets.2.conv_shortcut      0          8 0 (8x8)               0   8.21e-07  PASS
+up_blocks.0.resnets.2.conv_shortcut      8          8 0 (8x8)               0   7.96e-07  PASS
+up_blocks.0.resnets.2.time_emb_proj      0          8 0 (8x8)               0   1.25e-07  PASS
+up_blocks.0.resnets.2.time_emb_proj      8          8 0 (8x8)               0   1.12e-07  PASS
+up_blocks.0.upsamplers.0.conv           0          8 0 (8x8)               0   1.31e-06  PASS
+up_blocks.0.upsamplers.0.conv           8          8 0 (8x8)               0   1.64e-06  PASS
+up_blocks.1.resnets.0.conv1             0          8 0 (8x8)               0   1.47e-06  PASS
+up_blocks.1.resnets.0.conv1             8          8 0 (8x8)               0   2.05e-06  PASS
+up_blocks.1.resnets.0.conv2             0          8 0 (8x8)               0   1.43e-06  PASS
+up_blocks.1.resnets.0.conv2             8          8 0 (8x8)               0   9.73e-07  PASS
+up_blocks.1.resnets.0.conv_shortcut      0          8 0 (8x8)               0   8.25e-07  PASS
+up_blocks.1.resnets.0.conv_shortcut      8          8 0 (8x8)               0   6.98e-07  PASS
+up_blocks.1.resnets.0.time_emb_proj      0          8 0 (8x8)               0   6.98e-08  PASS
+up_blocks.1.resnets.0.time_emb_proj      8          8 0 (8x8)               0   1.52e-07  PASS
+up_blocks.1.resnets.1.conv1             0          8 0 (8x8)               0   2.06e-06  PASS
+up_blocks.1.resnets.1.conv1             8          8 0 (8x8)               0   1.16e-06  PASS
+up_blocks.1.resnets.1.conv2             0          8 0 (8x8)               0   1.88e-06  PASS
+up_blocks.1.resnets.1.conv2             8          8 0 (8x8)               0   1.17e-06  PASS
+up_blocks.1.resnets.1.conv_shortcut      0          8 0 (8x8)               0   8.45e-07  PASS
+up_blocks.1.resnets.1.conv_shortcut      8          8 0 (8x8)               0   5.76e-07  PASS
+up_blocks.1.resnets.1.time_emb_proj      0          8 0 (8x8)               0   8.52e-08  PASS
+up_blocks.1.resnets.1.time_emb_proj      8          8 0 (8x8)               0   1.08e-07  PASS
+up_blocks.1.resnets.2.conv1             0          8 0 (8x8)               0   2.95e-06  PASS
+up_blocks.1.resnets.2.conv1             8          8 0 (8x8)               0   1.37e-06  PASS
+up_blocks.1.resnets.2.conv2             0          8 0 (8x8)               0   1.05e-06  PASS
+up_blocks.1.resnets.2.conv2             8          8 0 (8x8)               0   1.49e-06  PASS
+up_blocks.1.resnets.2.conv_shortcut      0          8 0 (8x8)               0   1.42e-06  PASS
+up_blocks.1.resnets.2.conv_shortcut      8          8 0 (8x8)               0   7.12e-07  PASS
+up_blocks.1.resnets.2.time_emb_proj      0          8 0 (8x8)               0   9.95e-08  PASS
+up_blocks.1.resnets.2.time_emb_proj      8          8 0 (8x8)               0   1.09e-07  PASS
+up_blocks.1.upsamplers.0.conv           0          8 0 (8x8)               0   1.70e-06  PASS
+up_blocks.1.upsamplers.0.conv           8          8 0 (8x8)               0   9.24e-07  PASS
+up_blocks.2.attentions.0.to_k           0          8 0 (8x8)               0   6.94e-07  PASS
+up_blocks.2.attentions.0.to_k           8          8 0 (8x8)               0   4.45e-07  PASS
+up_blocks.2.attentions.0.to_out.0       0          8 0 (8x8)               0   6.36e-07  PASS
+up_blocks.2.attentions.0.to_out.0       8          8 0 (8x8)               0   5.01e-07  PASS
+up_blocks.2.attentions.0.to_q           0          8 0 (8x8)               0   4.32e-07  PASS
+up_blocks.2.attentions.0.to_q           8          8 0 (8x8)               0   2.87e-07  PASS
+up_blocks.2.attentions.0.to_v           0          8 0 (8x8)               0   5.80e-07  PASS
+up_blocks.2.attentions.0.to_v           8          8 0 (8x8)               0   5.71e-07  PASS
+up_blocks.2.attentions.1.to_k           0          8 0 (8x8)               0   6.68e-07  PASS
+up_blocks.2.attentions.1.to_k           8          8 0 (8x8)               0   3.50e-07  PASS
+up_blocks.2.attentions.1.to_out.0       0          8 0 (8x8)               0   5.16e-07  PASS
+up_blocks.2.attentions.1.to_out.0       8          8 0 (8x8)               0   5.14e-07  PASS
+up_blocks.2.attentions.1.to_q           0          8 0 (8x8)               0   4.26e-07  PASS
+up_blocks.2.attentions.1.to_q           8          8 0 (8x8)               0   3.89e-07  PASS
+up_blocks.2.attentions.1.to_v           0          8 0 (8x8)               0   5.57e-07  PASS
+up_blocks.2.attentions.1.to_v           8          8 0 (8x8)               0   6.71e-07  PASS
+up_blocks.2.attentions.2.to_k           0          8 0 (8x8)               0   4.80e-07  PASS
+up_blocks.2.attentions.2.to_k           8          8 0 (8x8)               0   5.86e-07  PASS
+up_blocks.2.attentions.2.to_out.0       0          8 0 (8x8)               0   1.24e-06  PASS
+up_blocks.2.attentions.2.to_out.0       8          8 0 (8x8)               0   6.06e-07  PASS
+up_blocks.2.attentions.2.to_q           0          8 0 (8x8)               0   4.19e-07  PASS
+up_blocks.2.attentions.2.to_q           8          8 0 (8x8)               0   3.91e-07  PASS
+up_blocks.2.attentions.2.to_v           0          8 0 (8x8)               0   5.68e-07  PASS
+up_blocks.2.attentions.2.to_v           8          8 0 (8x8)               0   5.40e-07  PASS
+up_blocks.2.resnets.0.conv1             0          8 0 (8x8)               0   2.87e-06  PASS
+up_blocks.2.resnets.0.conv1             8          8 0 (8x8)               0   2.56e-06  PASS
+up_blocks.2.resnets.0.conv2             0          8 0 (8x8)               0   1.58e-06  PASS
+up_blocks.2.resnets.0.conv2             8          4 1 (8x4)               0   1.53e-06  PASS
+up_blocks.2.resnets.0.conv_shortcut      0          8 0 (8x8)               0   6.57e-07  PASS
+up_blocks.2.resnets.0.conv_shortcut      8          8 0 (8x8)               0   8.48e-07  PASS
+up_blocks.2.resnets.0.time_emb_proj      0          8 0 (8x8)               0   9.53e-08  PASS
+up_blocks.2.resnets.0.time_emb_proj      8          8 0 (8x8)               0   9.14e-08  PASS
+up_blocks.2.resnets.1.conv1             0          8 0 (8x8)               0   2.71e-06  PASS
+up_blocks.2.resnets.1.conv1             8          4 1 (8x4)               0   2.46e-06  PASS
+up_blocks.2.resnets.1.conv2             0          8 0 (8x8)               0   2.06e-06  PASS
+up_blocks.2.resnets.1.conv2             8          4 1 (8x4)               0   1.37e-06  PASS
+up_blocks.2.resnets.1.conv_shortcut      0          8 0 (8x8)               0   5.78e-07  PASS
+up_blocks.2.resnets.1.conv_shortcut      8          8 0 (8x8)               0   6.87e-07  PASS
+up_blocks.2.resnets.1.time_emb_proj      0          8 0 (8x8)               0   4.74e-08  PASS
+up_blocks.2.resnets.1.time_emb_proj      8          8 0 (8x8)               0   7.00e-08  PASS
+up_blocks.2.resnets.2.conv1             0          8 0 (8x8)               0   2.45e-06  PASS
+up_blocks.2.resnets.2.conv1             8          4 1 (8x4)               0   1.52e-06  PASS
+up_blocks.2.resnets.2.conv2             0          8 0 (8x8)               0   1.70e-06  PASS
+up_blocks.2.resnets.2.conv2             8          4 1 (8x4)               0   1.53e-06  PASS
+up_blocks.2.resnets.2.conv_shortcut      0          8 0 (8x8)               0   5.49e-07  PASS
+up_blocks.2.resnets.2.conv_shortcut      8          8 0 (8x8)               0   6.07e-07  PASS
+up_blocks.2.resnets.2.time_emb_proj      0          8 0 (8x8)               0   4.15e-08  PASS
+up_blocks.2.resnets.2.time_emb_proj      8          8 0 (8x8)               0   2.04e-07  PASS
+up_blocks.2.upsamplers.0.conv           0          8 0 (8x8)               0   1.56e-06  PASS
+up_blocks.2.upsamplers.0.conv           8          8 0 (8x8)               0   1.40e-06  PASS
+up_blocks.3.resnets.0.conv1             0          4 1 (8x4)               0   2.20e-06  PASS
+up_blocks.3.resnets.0.conv1             8          4 1 (8x4)               0   1.45e-06  PASS
+up_blocks.3.resnets.0.conv2             0          4 1 (8x4)               0   1.06e-06  PASS
+up_blocks.3.resnets.0.conv2             8          4 1 (8x4)               0   1.01e-06  PASS
+up_blocks.3.resnets.0.conv_shortcut      0          8 0 (8x8)               0   7.28e-07  PASS
+up_blocks.3.resnets.0.conv_shortcut      8          8 0 (8x8)               0   6.86e-07  PASS
+up_blocks.3.resnets.0.time_emb_proj      0          8 0 (8x8)               0   1.26e-07  PASS
+up_blocks.3.resnets.0.time_emb_proj      8          8 0 (8x8)               0   1.15e-07  PASS
+up_blocks.3.resnets.1.conv1             0          4 1 (8x4)               0   1.45e-06  PASS
+up_blocks.3.resnets.1.conv1             8          4 1 (8x4)               0   1.03e-06  PASS
+up_blocks.3.resnets.1.conv2             0          8 0 (8x8)               0   1.47e-06  PASS
+up_blocks.3.resnets.1.conv2             8          4 1 (8x4)               0   7.56e-07  PASS
+up_blocks.3.resnets.1.conv_shortcut      0          8 0 (8x8)               0   5.68e-07  PASS
+up_blocks.3.resnets.1.conv_shortcut      8          8 0 (8x8)               0   6.58e-07  PASS
+up_blocks.3.resnets.1.time_emb_proj      0          8 0 (8x8)               0   1.02e-07  PASS
+up_blocks.3.resnets.1.time_emb_proj      8          8 0 (8x8)               0   8.62e-08  PASS
+up_blocks.3.resnets.2.conv1             0          4 1 (8x4)               0   1.30e-06  PASS
+up_blocks.3.resnets.2.conv1             8          4 1 (8x4)               0   1.47e-06  PASS
+up_blocks.3.resnets.2.conv2             0          8 0 (8x8)               0   1.57e-06  PASS
+up_blocks.3.resnets.2.conv2             8          4 1 (8x4)               0   6.40e-07  PASS
+up_blocks.3.resnets.2.conv_shortcut      0          8 0 (8x8)               0   6.27e-07  PASS
+up_blocks.3.resnets.2.conv_shortcut      8          8 0 (8x8)               0   7.00e-07  PASS
+up_blocks.3.resnets.2.time_emb_proj      0          8 0 (8x8)               0   6.50e-08  PASS
+up_blocks.3.resnets.2.time_emb_proj      8          8 0 (8x8)               0   1.21e-07  PASS
+
+Part 2 summary: 226 (layer, bucket) cells, 19 in 4-bit mode, 226 pass
+
+ALL PASS
+./validate_layers_bin layer_tests   21.01s user 0.16s system 99% cpu 21.326 total
